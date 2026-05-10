@@ -1,4 +1,8 @@
-"""The card widget: topic line, question, four options, feedback area, hint footer."""
+"""The card widget: topic line, question, four options, feedback area, hint footer.
+
+The hint footer is rebuilt from the live Settings so when the user rebinds
+keys it stays accurate — call refresh_hint() after they exit the settings panel.
+"""
 from PyQt6.QtWidgets import QFrame, QLabel, QVBoxLayout
 
 CARD_QSS = """
@@ -17,8 +21,9 @@ QLabel#hint        { color: #888892; font-size: 10px; }
 
 
 class CardView(QFrame):
-    def __init__(self):
+    def __init__(self, settings):
         super().__init__()
+        self.settings = settings
         self.setObjectName("card")
         self.setStyleSheet(CARD_QSS)
 
@@ -44,8 +49,9 @@ class CardView(QFrame):
         self.feedback_label.setObjectName("feedback")
         self.feedback_label.setWordWrap(True)
 
-        self.hint_label = QLabel("Alt+1/2/3/4 answer  ·  Alt+S skip  ·  Alt+W hide")
+        self.hint_label = QLabel(self._hint_text())
         self.hint_label.setObjectName("hint")
+        self.hint_label.setWordWrap(True)
 
         layout.addWidget(self.topic_label)
         layout.addWidget(self.question_label)
@@ -95,3 +101,21 @@ class CardView(QFrame):
             lbl.setStyleSheet("")
             lbl.setVisible(False)
         self.feedback_label.setText("")
+
+    def refresh_hint(self):
+        self.hint_label.setText(self._hint_text())
+
+    def _hint_text(self) -> str:
+        hk = self.settings.get_all_hotkeys()
+        a1 = _pretty(hk.get("answer_1", ""))
+        a4 = _pretty(hk.get("answer_4", ""))
+        skip = _pretty(hk.get("skip", ""))
+        dismiss = _pretty(hk.get("dismiss", ""))
+        settings = _pretty(hk.get("settings", ""))
+        return f"{a1}…{a4} answer  ·  {skip} skip  ·  {dismiss} hide  ·  {settings} settings"
+
+
+def _pretty(combo: str) -> str:
+    if not combo:
+        return "—"
+    return "+".join(p.capitalize() for p in combo.split("+"))

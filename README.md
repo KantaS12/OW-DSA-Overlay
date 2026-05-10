@@ -17,8 +17,19 @@ All hotkeys are global — they fire even while Overwatch has focus. Number keys
 | **Answer 4**      | `Alt + 4`          | Pick the fourth option                       |
 | **Skip card**     | `Alt + S`          | Hide the card without grading it             |
 | **Dismiss**       | `Alt + W`          | Close the overlay                            |
+| **Open settings** | `Ctrl + Alt + S`   | Open the in-app settings panel (rebind keys, drag the window) |
 
-Want different keys? Edit the `HOTKEYS` dict in `config.py` — it uses the [`keyboard`](https://pypi.org/project/keyboard/) library's syntax (e.g. `"ctrl+shift+q"`).
+### Don't like the defaults? Rebind in-app
+
+Press **`Ctrl + Alt + S`** any time to open the settings panel. From there:
+
+- Click **Rebind** next to any action, then press the new combo you want. Esc cancels.
+- **Drag the panel** with your mouse to move the overlay anywhere on screen.
+- Click **Done** when you're finished.
+
+Your changes are saved instantly to `data/settings.json` and persist across restarts. Want to start over? Delete that file.
+
+You can also still edit `config.py` to change the *defaults* — settings.json overrides take precedence.
 
 ---
 
@@ -85,7 +96,7 @@ Open `config.py` to tweak:
 | Setting             | What it controls                                    |
 |---------------------|-----------------------------------------------------|
 | `WINDOW_WIDTH/HEIGHT` | Card size in pixels                               |
-| `WINDOW_POSITION`   | `bottom-right`, `bottom-left`, `top-right`, `top-left`, `center` |
+| `WINDOW_DEFAULT_POSITION` | Starting corner: `bottom-right`, `bottom-left`, `top-right`, `top-left`, `center` (overridden once you drag the window) |
 | `WINDOW_MARGIN`     | Distance from the screen edge                       |
 | `WINDOW_OPACITY`    | `0.0` (invisible) – `1.0` (solid)                   |
 | `HOTKEYS`           | Remap any of the keybinds above                     |
@@ -117,9 +128,10 @@ Add as many as you want — restart `main.py` to pick them up.
 
 ---
 
-## Resetting progress
+## Resetting progress / settings
 
-Delete `data/progress.json`. The scheduler will start fresh next launch.
+- Delete `data/progress.json` to wipe your review history.
+- Delete `data/settings.json` to reset your hotkeys, window position, and opacity to the defaults from `config.py`.
 
 ---
 
