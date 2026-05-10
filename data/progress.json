@@ -1,0 +1,176 @@
+{
+  "two_pointer_signal": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-10T23:26:13.534512"
+  },
+  "binary_search_prereq": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-10T23:28:16.295817"
+  },
+  "dp_memo_vs_tab": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-10T23:29:49.031379"
+  },
+  "bfs_structure": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-10T23:29:57.204475"
+  },
+  "lru_cache": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-10T23:30:06.002251"
+  },
+  "quicksort_complexity": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-10T23:30:16.590996"
+  },
+  "stack_order": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-10T23:30:24.502944"
+  },
+  "bst_inorder": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-10T23:30:41.113759"
+  },
+  "topo_sort_applies": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-10T23:30:45.169630"
+  },
+  "dfs_structure": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-10T23:37:33.222181"
+  },
+  "monotonic_stack_complexity": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-10T23:40:19.040806"
+  },
+  "linked_list_dummy": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-10T23:43:31.844822"
+  },
+  "power_of_two_check": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-10T23:43:50.083815"
+  },
+  "linked_list_reverse": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-10T23:47:55.051297"
+  },
+  "top_k_best_ds": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-10T23:53:01.652023"
+  },
+  "binary_search_rotated": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-10T23:56:04.037643"
+  },
+  "single_number_xor": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-11T00:00:24.085975"
+  },
+  "subarray_sum_k": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-11T00:04:22.557526"
+  },
+  "mergesort_space": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-11T00:06:12.982925"
+  },
+  "tree_height_vs_depth": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-11T00:09:48.578798"
+  },
+  "bfs_shortest_path": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-11T00:10:20.723355"
+  },
+  "heapify_complexity": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-11T00:10:28.967313"
+  },
+  "prefix_sum_query": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-11T00:19:23.955878"
+  },
+  "bellman_ford_use": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-11T00:20:49.967742"
+  },
+  "zero_one_bfs": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-11T00:31:11.539989"
+  },
+  "tree_traversal_orders": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-11T00:33:01.289518"
+  },
+  "rotate_array_reverse": {
+    "ease": 2.3,
+    "interval_days": 1,
+    "reps": 0,
+    "due": "2026-05-11T00:39:56.350548"
+  },
+  "employee_free_time": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-11T00:43:15.152932"
+  },
+  "max_path_sum_tree": {
+    "ease": 2.6,
+    "interval_days": 1,
+    "reps": 1,
+    "due": "2026-05-11T00:47:44.246363"
+  }
+}

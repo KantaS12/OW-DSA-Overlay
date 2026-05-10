@@ -1,0 +1,3043 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "complexity_logn_growth",
+      "topic": "complexity",
+      "difficulty": 1,
+      "question": "An O(log n) algorithm takes ~10 ms on n = 1,000. Roughly how long on n = 1,000,000?",
+      "options": [
+        "~10,000 ms",
+        "~20 ms",
+        "~100 ms",
+        "~1,000,000 ms"
+      ],
+      "correct": 1,
+      "explanation": "log₂(1M) ≈ 20, log₂(1k) ≈ 10. Roughly doubles."
+    },
+    {
+      "id": "hash_lookup_avg",
+      "topic": "hashing",
+      "difficulty": 1,
+      "question": "Average-case time for a hash table lookup with a good hash function?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n log n)"
+      ],
+      "correct": 2,
+      "explanation": "Expected O(1). Worst case is O(n) when many keys collide into one bucket."
+    },
+    {
+      "id": "array_vs_linked_access",
+      "topic": "arrays",
+      "difficulty": 1,
+      "question": "Random access to the i-th element is O(1) for which?",
+      "options": [
+        "Neither",
+        "Linked list only",
+        "Array only",
+        "Both"
+      ],
+      "correct": 2,
+      "explanation": "Arrays use contiguous memory: address = base + i*size. Linked lists need O(n) traversal."
+    },
+    {
+      "id": "binary_search_prereq",
+      "topic": "binary_search",
+      "difficulty": 1,
+      "question": "Binary search requires the input to be:",
+      "options": [
+        "Sorted",
+        "Distinct",
+        "A power of two in length",
+        "Hashed"
+      ],
+      "correct": 0,
+      "explanation": "Sortedness is the only hard requirement. Duplicates and arbitrary lengths are fine."
+    },
+    {
+      "id": "stack_order",
+      "topic": "stacks_queues",
+      "difficulty": 1,
+      "question": "A stack follows which order?",
+      "options": [
+        "Random",
+        "FIFO",
+        "LIFO",
+        "Sorted"
+      ],
+      "correct": 2,
+      "explanation": "Last In, First Out. Push to top, pop from top. Function call stacks work this way."
+    },
+    {
+      "id": "queue_order",
+      "topic": "stacks_queues",
+      "difficulty": 1,
+      "question": "A queue follows which order?",
+      "options": [
+        "Random",
+        "FIFO",
+        "Priority",
+        "LIFO"
+      ],
+      "correct": 1,
+      "explanation": "First In, First Out. Enqueue at back, dequeue from front. Priority queues are a different beast."
+    },
+    {
+      "id": "bfs_structure",
+      "topic": "graphs",
+      "difficulty": 1,
+      "question": "BFS is naturally implemented with which data structure?",
+      "options": [
+        "Stack",
+        "Queue",
+        "Heap",
+        "Hash set"
+      ],
+      "correct": 1,
+      "explanation": "BFS expands by distance, so you need FIFO order — a queue."
+    },
+    {
+      "id": "dfs_structure",
+      "topic": "graphs",
+      "difficulty": 1,
+      "question": "DFS is naturally implemented with:",
+      "options": [
+        "Stack or recursion",
+        "Min-heap",
+        "Sorted array",
+        "Queue"
+      ],
+      "correct": 0,
+      "explanation": "Go deep before wide → LIFO. Recursion uses the call stack implicitly."
+    },
+    {
+      "id": "min_heap_root",
+      "topic": "heaps",
+      "difficulty": 1,
+      "question": "In a min-heap, the root is:",
+      "options": [
+        "The smallest element",
+        "Always 0",
+        "The median",
+        "The largest element"
+      ],
+      "correct": 0,
+      "explanation": "Heap property: every parent ≤ its children. Root is global min. Peek O(1), extract O(log n)."
+    },
+    {
+      "id": "bst_inorder",
+      "topic": "trees",
+      "difficulty": 1,
+      "question": "In-order traversal of a BST visits nodes in what order?",
+      "options": [
+        "Insertion order",
+        "Sorted descending",
+        "Sorted ascending",
+        "Level by level"
+      ],
+      "correct": 2,
+      "explanation": "Left → root → right on a BST yields ascending sorted order. Useful in many problems."
+    },
+    {
+      "id": "quicksort_complexity",
+      "topic": "sorting",
+      "difficulty": 2,
+      "question": "Quicksort's average and worst-case time?",
+      "options": [
+        "O(n²) avg and worst",
+        "O(n) avg, O(n log n) worst",
+        "O(n log n) avg, O(n²) worst",
+        "O(n log n) avg and worst"
+      ],
+      "correct": 2,
+      "explanation": "Bad pivots cause O(n²) (e.g. already-sorted with naive choice). Random pivot makes the bad case effectively impossible."
+    },
+    {
+      "id": "mergesort_space",
+      "topic": "sorting",
+      "difficulty": 2,
+      "question": "Merge sort's auxiliary space (array version)?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "correct": 2,
+      "explanation": "Needs an auxiliary array to merge into. Heap sort and in-place quicksort use less."
+    },
+    {
+      "id": "two_pointer_signal",
+      "topic": "two_pointers",
+      "difficulty": 2,
+      "question": "Strongest signal to reach for two pointers?",
+      "options": [
+        "Tree problem",
+        "Sorted array + pair-sum or palindrome check",
+        "Need to count subarrays",
+        "Need shortest path"
+      ],
+      "correct": 1,
+      "explanation": "Sortedness lets you move pointers based on comparison. Also classic for in-place array problems and palindromes."
+    },
+    {
+      "id": "sliding_window_signal",
+      "topic": "sliding_window",
+      "difficulty": 2,
+      "question": "Best fit for sliding window?",
+      "options": [
+        "Build a min-heap",
+        "Detect cycle in graph",
+        "Contiguous subarray/substring with a constraint",
+        "Find target in sorted array"
+      ],
+      "correct": 2,
+      "explanation": "Window expands and contracts to maintain an invariant — longest substring without repeats, max sum of size k, etc."
+    },
+    {
+      "id": "dp_memo_vs_tab",
+      "topic": "dp",
+      "difficulty": 2,
+      "question": "Memoization vs tabulation — what's the key difference?",
+      "options": [
+        "Tabulation always uses less memory",
+        "Memo is top-down recursive, tab is bottom-up iterative",
+        "Memo is faster",
+        "They solve different problem classes"
+      ],
+      "correct": 1,
+      "explanation": "Same time complexity for the same recurrence. Tabulation avoids recursion overhead; memoization is often easier to write from a recursive solution."
+    },
+    {
+      "id": "linked_list_reverse",
+      "topic": "linked_lists",
+      "difficulty": 2,
+      "question": "To reverse a singly linked list iteratively, you need how many pointers?",
+      "options": [
+        "3: prev, curr, next",
+        "4: prev, curr, next, head",
+        "2: head and tail",
+        "1: just curr"
+      ],
+      "correct": 0,
+      "explanation": "Save next before re-pointing curr.next to prev, then advance prev and curr. Classic three-pointer dance."
+    },
+    {
+      "id": "linked_list_cycle",
+      "topic": "linked_lists",
+      "difficulty": 2,
+      "question": "Floyd's cycle detection (tortoise and hare) uses:",
+      "options": [
+        "Slow +1, fast +2 each step",
+        "A hash set of visited nodes",
+        "Counting nodes",
+        "Reversing the list"
+      ],
+      "correct": 0,
+      "explanation": "If there's a cycle, fast eventually laps slow inside it. O(1) extra space, unlike the hash-set approach."
+    },
+    {
+      "id": "dijkstra_requirement",
+      "topic": "graphs",
+      "difficulty": 2,
+      "question": "Dijkstra's algorithm requires:",
+      "options": [
+        "Edge weights of 0 or 1 only",
+        "An undirected graph",
+        "A DAG",
+        "Non-negative edge weights"
+      ],
+      "correct": 3,
+      "explanation": "Negative edges break the greedy invariant. Use Bellman-Ford for negatives, or 0-1 BFS for 0/1 weights."
+    },
+    {
+      "id": "topo_sort_applies",
+      "topic": "graphs",
+      "difficulty": 2,
+      "question": "Topological sort is defined for:",
+      "options": [
+        "DAGs only",
+        "Any undirected graph",
+        "Any directed graph",
+        "Weighted graphs only"
+      ],
+      "correct": 0,
+      "explanation": "Cycles make ordering impossible. Two common approaches: Kahn's BFS using in-degrees, or DFS post-order reversed."
+    },
+    {
+      "id": "tree_height_vs_depth",
+      "topic": "trees",
+      "difficulty": 1,
+      "question": "Height of a node vs depth of a node?",
+      "options": [
+        "Height = distance from root; depth = path to leaf",
+        "They're the same",
+        "Height = longest path to leaf; depth = distance from root",
+        "Both count the children"
+      ],
+      "correct": 2,
+      "explanation": "Height is measured downward to the deepest leaf; depth is measured upward to the root."
+    },
+    {
+      "id": "graph_rep_tradeoff",
+      "topic": "graphs",
+      "difficulty": 2,
+      "question": "When is an adjacency matrix preferable to an adjacency list?",
+      "options": [
+        "Sparse graph",
+        "When edges are weighted",
+        "Always",
+        "Dense graph, or O(1) edge-existence checks needed"
+      ],
+      "correct": 3,
+      "explanation": "Matrix: O(V²) space but O(1) edge lookup. List: O(V+E) space, better for sparse graphs but O(deg) edge lookup."
+    },
+    {
+      "id": "hash_collision",
+      "topic": "hashing",
+      "difficulty": 2,
+      "question": "Two main strategies for resolving hash collisions?",
+      "options": [
+        "Sorting and rehashing",
+        "Chaining and open addressing",
+        "Probing and indexing",
+        "Cuckoo and quicksort"
+      ],
+      "correct": 1,
+      "explanation": "Chaining: each bucket holds a list. Open addressing (linear/quadratic probing, double hashing): find another slot in the table itself."
+    },
+    {
+      "id": "anagram_check",
+      "topic": "strings",
+      "difficulty": 1,
+      "question": "Fastest general way to check if two strings are anagrams?",
+      "options": [
+        "Compare lengths only",
+        "Generate all permutations",
+        "Sort both and compare (O(n log n))",
+        "Count character frequencies (O(n))"
+      ],
+      "correct": 3,
+      "explanation": "A frequency map (or fixed-size array for ASCII) is O(n) time and O(1) extra space for fixed alphabets."
+    },
+    {
+      "id": "lru_cache",
+      "topic": "design",
+      "difficulty": 3,
+      "question": "Standard data structure combo for an O(1) LRU cache?",
+      "options": [
+        "Two stacks",
+        "BST + queue",
+        "Hash map + heap",
+        "Hash map + doubly linked list"
+      ],
+      "correct": 3,
+      "explanation": "Map gives O(1) lookup to a node; the doubly linked list lets you remove and re-insert at the head in O(1)."
+    },
+    {
+      "id": "trie_use",
+      "topic": "trees",
+      "difficulty": 2,
+      "question": "When should you reach for a trie?",
+      "options": [
+        "Range queries on integers",
+        "Prefix queries over many strings (autocomplete, word search)",
+        "Cycle detection",
+        "Min-heap operations"
+      ],
+      "correct": 1,
+      "explanation": "Tries excel at prefix work in O(L) where L is the string length. Common in autocomplete, Boggle/word-board, IP routing."
+    },
+    {
+      "id": "union_find_use",
+      "topic": "graphs",
+      "difficulty": 3,
+      "question": "Union-Find (DSU) is the natural choice for:",
+      "options": [
+        "Tracking connected components under edge additions",
+        "MST construction only",
+        "Producing a topological ordering",
+        "Single-source shortest paths"
+      ],
+      "correct": 0,
+      "explanation": "Near-O(1) per op with path compression + union by rank. Used in Kruskal's MST, offline connectivity queries, network components."
+    },
+    {
+      "id": "bit_clear_lowest",
+      "topic": "bit_manipulation",
+      "difficulty": 3,
+      "question": "What does x & (x - 1) do?",
+      "options": [
+        "Returns x divided by 2",
+        "Sets the lowest bit of x",
+        "Flips all bits of x",
+        "Clears the lowest set bit of x"
+      ],
+      "correct": 3,
+      "explanation": "Used in Kernighan's bit-counting algorithm and to test for powers of two: x > 0 && (x & (x-1)) == 0."
+    },
+    {
+      "id": "top_k_best_ds",
+      "topic": "heaps",
+      "difficulty": 2,
+      "question": "Most efficient general way to find the K largest elements in an array of n items?",
+      "options": [
+        "Min-heap of size K — O(n log K)",
+        "Linear scan K times — O(nK)",
+        "Sort the whole array — O(n log n)",
+        "Max-heap of size n — O(n log n)"
+      ],
+      "correct": 0,
+      "explanation": "Maintain a min-heap of size K: replace the root when a new element is larger. O(n log K) beats full sort when K ≪ n. QuickSelect averages O(n) but is harder to implement."
+    },
+    {
+      "id": "top_k_min_heap_why",
+      "topic": "heaps",
+      "difficulty": 3,
+      "question": "Why use a min-heap (not max-heap) of size K to find the K largest elements?",
+      "options": [
+        "Python only has min-heaps",
+        "It guarantees sorted output",
+        "The root is the smallest of the K candidates — easy to evict when a bigger one arrives",
+        "Min-heaps are faster than max-heaps"
+      ],
+      "correct": 2,
+      "explanation": "The smallest of the current top K sits at the root. If a new element is larger, replace it; otherwise discard. Heap stays size K throughout."
+    },
+    {
+      "id": "quickselect_complexity",
+      "topic": "sorting",
+      "difficulty": 3,
+      "question": "QuickSelect's average and worst-case time for finding the kth element?",
+      "options": [
+        "O(n log k) avg, O(n²) worst",
+        "O(n) avg, O(n log n) worst",
+        "O(n log n) avg, O(n²) worst",
+        "O(n) avg, O(n²) worst"
+      ],
+      "correct": 3,
+      "explanation": "Like quicksort but recurses into only one side. With random pivots the expected work is linear; bad pivots cause O(n²)."
+    },
+    {
+      "id": "backtracking_signal",
+      "topic": "backtracking",
+      "difficulty": 2,
+      "question": "Strongest signal to reach for backtracking?",
+      "options": [
+        "Generate all combinations/permutations/subsets, or constraint-satisfaction (N-queens, Sudoku)",
+        "Sort with custom comparator",
+        "Count unique paths in a grid",
+        "Find shortest path"
+      ],
+      "correct": 0,
+      "explanation": "Build candidate solutions step-by-step, undo on dead ends. Often exponential in worst case but pruning helps a lot."
+    },
+    {
+      "id": "backtracking_template",
+      "topic": "backtracking",
+      "difficulty": 2,
+      "question": "What's the essential 'backtrack' step in a backtracking algorithm?",
+      "options": [
+        "Sort the input first",
+        "Memoize the recursive result",
+        "Switch to iteration",
+        "Undo the choice (e.g. path.pop()) before trying the next option"
+      ],
+      "correct": 3,
+      "explanation": "Without the undo, the path accumulates state across siblings. Choose → recurse → un-choose."
+    },
+    {
+      "id": "subsets_complexity",
+      "topic": "backtracking",
+      "difficulty": 2,
+      "question": "Time complexity of generating all subsets of n elements (including the copying cost)?",
+      "options": [
+        "O(n!)",
+        "O(2ⁿ)",
+        "O(n · 2ⁿ)",
+        "O(n²)"
+      ],
+      "correct": 2,
+      "explanation": "There are 2ⁿ subsets, each up to length n to copy out. Often quoted as O(2ⁿ) when output cost is ignored."
+    },
+    {
+      "id": "permutations_complexity",
+      "topic": "backtracking",
+      "difficulty": 3,
+      "question": "Time complexity of generating all permutations of n distinct elements?",
+      "options": [
+        "O(2ⁿ)",
+        "O(n · n!)",
+        "O(n!)",
+        "O(n²)"
+      ],
+      "correct": 1,
+      "explanation": "There are n! permutations, each of length n to construct. Sometimes quoted as O(n!) when output cost is ignored."
+    },
+    {
+      "id": "intervals_first_step",
+      "topic": "intervals",
+      "difficulty": 2,
+      "question": "First step for almost every overlapping-intervals problem?",
+      "options": [
+        "Use a min-heap",
+        "Sort intervals by start time",
+        "Build a hash map of start → end",
+        "Sort intervals by length"
+      ],
+      "correct": 1,
+      "explanation": "Sorting by start lets you merge or schedule greedily in one pass. Some problems (minimum meeting rooms) instead sort by end — but sort first is the universal rule."
+    },
+    {
+      "id": "intervals_overlap_condition",
+      "topic": "intervals",
+      "difficulty": 2,
+      "question": "After sorting by start, intervals [a,b] then [c,d] overlap when:",
+      "options": [
+        "d > a",
+        "b < c",
+        "c ≤ b",
+        "c < a"
+      ],
+      "correct": 2,
+      "explanation": "Since a ≤ c (sorted), they overlap iff the second starts before the first ends. Some problems treat touching (c == b) as separate — check the problem definition."
+    },
+    {
+      "id": "monotonic_stack_signal",
+      "topic": "stacks_queues",
+      "difficulty": 3,
+      "question": "Strongest signal to use a monotonic stack?",
+      "options": [
+        "Recursion replacement",
+        "Bracket matching",
+        "'Next greater/smaller element' or 'span' problems",
+        "General sorting"
+      ],
+      "correct": 2,
+      "explanation": "Each element is pushed/popped once → amortized O(n). Daily Temperatures, Largest Rectangle in Histogram, Stock Span are classics."
+    },
+    {
+      "id": "monotonic_stack_complexity",
+      "topic": "stacks_queues",
+      "difficulty": 3,
+      "question": "Monotonic stack on n elements runs in:",
+      "options": [
+        "O(log n)",
+        "O(n²) worst case",
+        "O(n) amortized",
+        "O(n log n)"
+      ],
+      "correct": 2,
+      "explanation": "Even with the inner while loop, each element is pushed and popped at most once across the entire algorithm."
+    },
+    {
+      "id": "prefix_sum_query",
+      "topic": "prefix_sum",
+      "difficulty": 2,
+      "question": "After O(n) preprocessing, range-sum queries on a static array take:",
+      "options": [
+        "O(log n)",
+        "O(1)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "correct": 1,
+      "explanation": "sum(l..r) = prefix[r] - prefix[l-1]. For mutable arrays, switch to a Fenwick tree (BIT) or segment tree for O(log n) update + query."
+    },
+    {
+      "id": "subarray_sum_k",
+      "topic": "prefix_sum",
+      "difficulty": 3,
+      "question": "Count subarrays summing to K efficiently — what's the trick?",
+      "options": [
+        "Sliding window",
+        "Sort and use binary search",
+        "Two pointers",
+        "Hash map of prefix-sum frequencies; for each i, count occurrences of prefix[i] − K"
+      ],
+      "correct": 3,
+      "explanation": "If two prefix sums differ by K, the subarray between them sums to K. Sliding window doesn't work because values can be negative."
+    },
+    {
+      "id": "linked_list_dummy",
+      "topic": "linked_lists",
+      "difficulty": 2,
+      "question": "Why use a dummy head node in linked-list problems?",
+      "options": [
+        "Saves memory",
+        "Speeds up traversal",
+        "Eliminates special-casing for insertion/deletion at the head",
+        "Required by the language"
+      ],
+      "correct": 2,
+      "explanation": "Without a dummy, removing the first node or building a new list needs separate logic. With a dummy, every real node has a 'previous' to manipulate."
+    },
+    {
+      "id": "find_middle_list",
+      "topic": "linked_lists",
+      "difficulty": 2,
+      "question": "Find the middle of a singly linked list in one pass with O(1) extra space?",
+      "options": [
+        "Reverse the list and count",
+        "Use a hash set of nodes",
+        "Recursion with depth tracking",
+        "Slow/fast pointers; slow advances 1, fast advances 2"
+      ],
+      "correct": 3,
+      "explanation": "When fast hits the end, slow is at the middle. For even lengths, decide whether you want lower or upper middle by adjusting the loop condition."
+    },
+    {
+      "id": "binary_search_overflow",
+      "topic": "binary_search",
+      "difficulty": 2,
+      "question": "Why compute mid as `left + (right - left) // 2` instead of `(left + right) // 2`?",
+      "options": [
+        "Pure style preference",
+        "It's faster",
+        "Avoids integer overflow when left + right exceeds the int max",
+        "It rounds differently"
+      ],
+      "correct": 2,
+      "explanation": "Classic bug in Java/C/C++ when left+right overflows 32-bit int. Less of an issue in Python (arbitrary precision) but still good practice."
+    },
+    {
+      "id": "binary_search_rotated",
+      "topic": "binary_search",
+      "difficulty": 3,
+      "question": "Searching a target in a rotated sorted array — what's the key idea?",
+      "options": [
+        "Linear scan",
+        "At each mid, one of [left..mid] or [mid..right] is sorted; check which and decide direction",
+        "Sort first, then binary search",
+        "Use a hash map"
+      ],
+      "correct": 1,
+      "explanation": "Rotation guarantees one half is still sorted. Compare nums[left] with nums[mid] to find which side; then check if target falls inside that sorted side."
+    },
+    {
+      "id": "heapify_complexity",
+      "topic": "heaps",
+      "difficulty": 3,
+      "question": "Building a heap from an unsorted array of n elements (heapify) takes:",
+      "options": [
+        "O(n²)",
+        "O(n log n)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "correct": 2,
+      "explanation": "Bottom-up heapify with sift-down sums to a geometric series → O(n). Inserting one-by-one would be O(n log n)."
+    },
+    {
+      "id": "python_heapq_default",
+      "topic": "heaps",
+      "difficulty": 1,
+      "question": "Python's heapq is which kind of heap by default?",
+      "options": [
+        "Max-heap",
+        "Configurable",
+        "Both",
+        "Min-heap"
+      ],
+      "correct": 3,
+      "explanation": "heapq is min-heap. For max-heap behaviour, push negated values, or store tuples like (-priority, item)."
+    },
+    {
+      "id": "sliding_window_fixed_vs_variable",
+      "topic": "sliding_window",
+      "difficulty": 2,
+      "question": "Difference between fixed-size and variable-size sliding window?",
+      "options": [
+        "Fixed: window size k is given; variable: window grows/shrinks based on a constraint",
+        "Variable is always faster",
+        "Fixed always uses a hash map",
+        "They're the same"
+      ],
+      "correct": 0,
+      "explanation": "Fixed: 'max sum of any subarray of size k'. Variable: 'longest substring with at most 2 distinct chars' — window adapts to keep an invariant."
+    },
+    {
+      "id": "single_number_xor",
+      "topic": "bit_manipulation",
+      "difficulty": 2,
+      "question": "Find the unique element in an array where every other element appears twice — most space-efficient?",
+      "options": [
+        "XOR all elements together — O(1) space",
+        "Hash map of counts — O(n) space",
+        "Sort and scan — O(log n) extra space if in-place",
+        "Two passes with comparison"
+      ],
+      "correct": 0,
+      "explanation": "x XOR x = 0 and XOR is associative/commutative, so pairs cancel. The remaining XOR is the unique number."
+    },
+    {
+      "id": "power_of_two_check",
+      "topic": "bit_manipulation",
+      "difficulty": 2,
+      "question": "Test whether a positive int n is a power of two in O(1)?",
+      "options": [
+        "n > 0 && (n & (n - 1)) == 0",
+        "Bit count == n",
+        "n % 2 == 0",
+        "log2(n) is an integer"
+      ],
+      "correct": 0,
+      "explanation": "Powers of two have exactly one bit set; n−1 flips that bit and sets all lower bits, so the AND is 0."
+    },
+    {
+      "id": "bfs_shortest_path",
+      "topic": "graphs",
+      "difficulty": 2,
+      "question": "BFS gives shortest path in graphs only when:",
+      "options": [
+        "Graph is undirected",
+        "All edges have equal weight (unweighted)",
+        "Graph is a DAG",
+        "Graph is connected"
+      ],
+      "correct": 1,
+      "explanation": "BFS expands by hop count. Weighted edges need Dijkstra (non-negative) or Bellman-Ford. For 0/1 weights, 0-1 BFS with a deque works."
+    },
+    {
+      "id": "bst_insert_worst",
+      "topic": "trees",
+      "difficulty": 2,
+      "question": "Worst-case time to insert into a plain BST with n nodes?",
+      "options": [
+        "O(n) — when the tree degenerates into a linked list",
+        "O(log n) always",
+        "O(n log n)",
+        "O(1) amortized"
+      ],
+      "correct": 0,
+      "explanation": "Inserting sorted input creates a path — height = n. Self-balancing trees (AVL, Red-Black) keep it at O(log n)."
+    },
+    {
+      "id": "tree_traversal_orders",
+      "topic": "trees",
+      "difficulty": 1,
+      "question": "Pre-order traversal visits the current node:",
+      "options": [
+        "At the same time as its children",
+        "After its children (left → right → root)",
+        "Between its children (left → root → right)",
+        "Before its children (root → left → right)"
+      ],
+      "correct": 3,
+      "explanation": "Pre = root first. In-order = root in middle (sorted for BST). Post-order = root last (useful for deletion, expression evaluation)."
+    },
+    {
+      "id": "climbing_stairs_space",
+      "topic": "dp",
+      "difficulty": 2,
+      "question": "Climbing-stairs DP can be optimized to what space complexity?",
+      "options": [
+        "O(log n)",
+        "O(n)",
+        "O(1) — only the last two values are needed",
+        "Cannot be optimized"
+      ],
+      "correct": 2,
+      "explanation": "Each state depends only on the previous two. Roll two variables forward instead of keeping the whole array."
+    },
+    {
+      "id": "kadane_algorithm",
+      "topic": "arrays",
+      "difficulty": 2,
+      "question": "Maximum subarray sum (allowing negatives) — Kadane's idea?",
+      "options": [
+        "Binary search on prefix sums",
+        "Sliding window of fixed size",
+        "Track running sum; reset to current if it goes negative; keep best seen",
+        "Sort and take the largest"
+      ],
+      "correct": 2,
+      "explanation": "best_ending_here = max(nums[i], best_ending_prev + nums[i]). Global max over all i. O(n) time, O(1) space."
+    },
+    {
+      "id": "dutch_flag",
+      "topic": "arrays",
+      "difficulty": 2,
+      "question": "Sort an array of 0s, 1s, 2s in one in-place pass?",
+      "options": [
+        "Three-way partition (Dutch national flag): low, mid, high pointers",
+        "Counting sort with rebuild",
+        "Quicksort with custom comparator",
+        "Two passes of bubble sort"
+      ],
+      "correct": 0,
+      "explanation": "Swap mid↔low when 0 (advance both), advance mid when 1, swap mid↔high when 2 (don't advance mid). O(n) time, O(1) space."
+    },
+    {
+      "id": "trapping_rain_water",
+      "topic": "two_pointers",
+      "difficulty": 3,
+      "question": "Trapping Rain Water — most efficient O(1)-space approach?",
+      "options": [
+        "Sort the bars",
+        "Recursion with memoization",
+        "Brute force per bar",
+        "Two pointers from both ends, tracking max-left and max-right"
+      ],
+      "correct": 3,
+      "explanation": "Move whichever side has the smaller running max; water at that index = side_max − height[i]. Stack-based and DP solutions also work but use O(n) space."
+    },
+    {
+      "id": "container_most_water",
+      "topic": "two_pointers",
+      "difficulty": 2,
+      "question": "Container With Most Water — why does the two-pointer greedy work?",
+      "options": [
+        "Sort heights and compare adjacent pairs",
+        "Brute force is the only correct method",
+        "Always move the right pointer left",
+        "Moving the shorter side is the only move that can possibly increase area"
+      ],
+      "correct": 3,
+      "explanation": "Area = min(h[l], h[r]) · (r − l). Moving the taller side can't help: width shrinks and the min can't grow."
+    },
+    {
+      "id": "three_sum_approach",
+      "topic": "two_pointers",
+      "difficulty": 2,
+      "question": "Standard approach for 3Sum (triplets summing to 0)?",
+      "options": [
+        "Brute force O(n³)",
+        "Sort, fix one, two-pointer scan for the remaining pair",
+        "Recursion + memoization",
+        "Hash map of all sums"
+      ],
+      "correct": 1,
+      "explanation": "Sort: O(n log n); for each i, two pointers on the rest: O(n). Total O(n²). Skip duplicates carefully on all three indices."
+    },
+    {
+      "id": "product_except_self",
+      "topic": "arrays",
+      "difficulty": 2,
+      "question": "Product of Array Except Self — O(n) without division?",
+      "options": [
+        "Recursion",
+        "Two passes: prefix products from left, then multiply by suffix products from right",
+        "Total product / nums[i]",
+        "Sort and pair up"
+      ],
+      "correct": 1,
+      "explanation": "result[i] = (product left of i) × (product right of i). Two scans, O(1) extra space if you reuse the output array."
+    },
+    {
+      "id": "find_duplicate_floyd",
+      "topic": "two_pointers",
+      "difficulty": 3,
+      "question": "Find the duplicate in n+1 ints in [1..n], read-only input, O(1) space?",
+      "options": [
+        "Binary search on values",
+        "Treat indices as a linked list (i → nums[i]); cycle entry = duplicate; use Floyd's",
+        "Hash set",
+        "Sort the array"
+      ],
+      "correct": 1,
+      "explanation": "Pigeonhole guarantees a duplicate. Casting to a function with a cycle lets tortoise-and-hare find it in O(n) time, O(1) space."
+    },
+    {
+      "id": "boyer_moore_majority",
+      "topic": "arrays",
+      "difficulty": 3,
+      "question": "Majority element (>n/2 occurrences) in O(n) time and O(1) space?",
+      "options": [
+        "Sort and return middle",
+        "Hash map of counts",
+        "Quickselect on the median",
+        "Boyer–Moore voting: candidate + count; reset on count==0"
+      ],
+      "correct": 3,
+      "explanation": "Increment if same as candidate, decrement otherwise; pick a new candidate when count hits 0. The true majority survives."
+    },
+    {
+      "id": "rotate_array_reverse",
+      "topic": "arrays",
+      "difficulty": 2,
+      "question": "Rotate an array right by k in place, O(1) extra space?",
+      "options": [
+        "Reverse whole array, reverse first k, reverse rest",
+        "Bubble sort",
+        "Use an auxiliary array",
+        "Pop-from-end, insert-at-start k times"
+      ],
+      "correct": 0,
+      "explanation": "Three reversals. Take k %= n first to handle k > n. O(n) time, O(1) space."
+    },
+    {
+      "id": "longest_palindrome_expand",
+      "topic": "strings",
+      "difficulty": 2,
+      "question": "Longest palindromic substring — simplest O(n²) approach?",
+      "options": [
+        "Sort and binary search",
+        "Expand around each center (n odd centers + n−1 even centers)",
+        "Brute force all substrings",
+        "DFS with memoization"
+      ],
+      "correct": 1,
+      "explanation": "Two centers per index (odd and even length); expand outward while characters match. O(n²) time, O(1) space. Manacher's achieves O(n) but is far more involved."
+    },
+    {
+      "id": "kmp_purpose",
+      "topic": "strings",
+      "difficulty": 3,
+      "question": "What's the purpose of KMP's failure function (LPS array)?",
+      "options": [
+        "Computes the hash of the pattern",
+        "Tells you how far to skip on a mismatch without rechecking matched chars",
+        "Speeds up text input parsing",
+        "Sorts the suffixes"
+      ],
+      "correct": 1,
+      "explanation": "LPS[i] = length of the longest proper prefix that's also a suffix of pattern[0..i]. On mismatch, jump there instead of restarting. KMP is O(n+m)."
+    },
+    {
+      "id": "rabin_karp_idea",
+      "topic": "strings",
+      "difficulty": 3,
+      "question": "Rabin-Karp substring search relies on what trick?",
+      "options": [
+        "Rolling hash: compute pattern's hash, slide window updating hash in O(1)",
+        "Suffix tree",
+        "Binary search on the text",
+        "Trie of pattern characters"
+      ],
+      "correct": 0,
+      "explanation": "Compare hashes first; only verify char-by-char on a hit. Average O(n+m); worst O(nm) if many collisions. Useful for multi-pattern search."
+    },
+    {
+      "id": "group_anagrams_key",
+      "topic": "strings",
+      "difficulty": 1,
+      "question": "Group Anagrams — what's the canonical hash-map key?",
+      "options": [
+        "Reversed string",
+        "Length of the string",
+        "First character",
+        "Sorted string, or a count tuple of letter frequencies"
+      ],
+      "correct": 3,
+      "explanation": "Sorted: O(n · k log k). Count tuple of 26 ints: O(n · k). Both put anagrams in the same bucket."
+    },
+    {
+      "id": "min_window_substring",
+      "topic": "sliding_window",
+      "difficulty": 3,
+      "question": "Minimum Window Substring containing all characters of T?",
+      "options": [
+        "Brute force all substrings",
+        "DFS with memoization",
+        "Sliding window with need-count map; expand to satisfy, contract while still valid",
+        "Sort both strings and compare"
+      ],
+      "correct": 2,
+      "explanation": "Two pointers + hash counts. Expand right to meet the requirement, then shrink left to find the minimum. O(n+m) time."
+    },
+    {
+      "id": "longest_substring_k_distinct",
+      "topic": "sliding_window",
+      "difficulty": 2,
+      "question": "Longest substring with at most K distinct characters?",
+      "options": [
+        "DP on (i, j)",
+        "Binary search on substring length",
+        "Sort the string",
+        "Variable sliding window with a count map; shrink while distinct > K"
+      ],
+      "correct": 3,
+      "explanation": "Classic variable sliding window. O(n) time, O(K) space. The 'at most 2 distinct' problem is the same shape with K=2."
+    },
+    {
+      "id": "word_break_dp",
+      "topic": "dp",
+      "difficulty": 2,
+      "question": "Word Break — can a string be segmented into dictionary words?",
+      "options": [
+        "Trie of word lengths",
+        "DP: dp[i] = true if some j<i has dp[j] true and s[j..i] in dict",
+        "Greedy longest match",
+        "Sort the dictionary"
+      ],
+      "correct": 1,
+      "explanation": "dp[0] = true. For each i, scan back for a valid split. Greedy fails — longest match isn't always part of a valid segmentation."
+    },
+    {
+      "id": "encode_strings_separator",
+      "topic": "strings",
+      "difficulty": 2,
+      "question": "Encode/decode arbitrary strings safely — what's the robust scheme?",
+      "options": [
+        "Comma separator",
+        "Length-prefix each: '5#hello3#bye'",
+        "Use null bytes",
+        "Base64 each"
+      ],
+      "correct": 1,
+      "explanation": "Any separator-based scheme breaks when data contains the separator. Length-prefixing always works because you read N then exactly N bytes."
+    },
+    {
+      "id": "longest_common_prefix",
+      "topic": "strings",
+      "difficulty": 1,
+      "question": "Longest common prefix of an array of strings — simple approach?",
+      "options": [
+        "Build a trie",
+        "Vertical scan: compare char[i] across all strings, stop at first mismatch",
+        "Binary search the prefix length",
+        "Sort and compare first and last only"
+      ],
+      "correct": 1,
+      "explanation": "Vertical scan is O(S) total. The sort-and-compare-extremes trick also works because lex order brackets the common prefix."
+    },
+    {
+      "id": "knapsack_01_recurrence",
+      "topic": "dp",
+      "difficulty": 2,
+      "question": "0/1 Knapsack DP recurrence for item i (weight w, value v) at capacity c?",
+      "options": [
+        "dp[i][c] = dp[i-1][c-w] + v",
+        "dp[i][c] = max(dp[i-1][c], dp[i-1][c-w] + v)",
+        "dp[i][c] = dp[i-1][c] + v",
+        "dp[i][c] = max(dp[i-1][c], dp[i][c-w] + v)"
+      ],
+      "correct": 1,
+      "explanation": "Skip i (dp[i-1][c]) or take it (dp[i-1][c-w]+v). The dp[i][c-w] variant is unbounded knapsack, where items can be reused."
+    },
+    {
+      "id": "knapsack_unbounded_diff",
+      "topic": "dp",
+      "difficulty": 2,
+      "question": "Unbounded knapsack differs from 0/1 knapsack how?",
+      "options": [
+        "Cannot be solved with DP",
+        "Different complexity entirely",
+        "Recurrence reuses dp[i] (same row) so an item can be taken multiple times",
+        "Requires sorting first"
+      ],
+      "correct": 2,
+      "explanation": "0/1 looks at dp[i-1][c-w] (move past item). Unbounded looks at dp[i][c-w] (stay on same item). Coin Change is unbounded knapsack."
+    },
+    {
+      "id": "coin_change_min",
+      "topic": "dp",
+      "difficulty": 2,
+      "question": "Minimum coins to make amount n with unlimited coins?",
+      "options": [
+        "Sort coins, pick the median",
+        "dp[a] = 1 + min(dp[a-c]) over coins c ≤ a",
+        "Greedy: largest coin ≤ a",
+        "BFS only"
+      ],
+      "correct": 1,
+      "explanation": "Greedy fails on arbitrary coin sets — e.g. coins=[1,3,4], amount=6: greedy picks 4+1+1=3, optimal is 3+3=2. DP gives O(n · |coins|)."
+    },
+    {
+      "id": "coin_change_ways",
+      "topic": "dp",
+      "difficulty": 3,
+      "question": "Number of ways to make amount n with given coins (combinations)?",
+      "options": [
+        "Backtracking only",
+        "Hash map",
+        "Outer loop amounts, inner coins (counts permutations)",
+        "Outer loop coins, inner loop amounts: dp[a] += dp[a-c]"
+      ],
+      "correct": 3,
+      "explanation": "Loop order matters. Coins outside avoids counting [1,2] and [2,1] as different. Amounts outside is the climbing-stairs/permutations variant."
+    },
+    {
+      "id": "lis_n_log_n",
+      "topic": "dp",
+      "difficulty": 3,
+      "question": "Longest Increasing Subsequence in O(n log n)?",
+      "options": [
+        "Patience sorting: maintain `tails` array; binary-search the position to overwrite",
+        "Sort the array",
+        "Suffix array",
+        "Two-pointer scan"
+      ],
+      "correct": 0,
+      "explanation": "For each x, replace the smallest tail ≥ x (or append). len(tails) is the LIS length, but the array itself isn't the LIS."
+    },
+    {
+      "id": "edit_distance_recurrence",
+      "topic": "dp",
+      "difficulty": 3,
+      "question": "Edit Distance (Levenshtein) recurrence on s[i] and t[j]?",
+      "options": [
+        "If equal: dp[i-1][j-1]; else 1 + min(insert, delete, replace)",
+        "Always 1 + dp[i-1][j-1]",
+        "Greedy character-by-character",
+        "Hamming distance"
+      ],
+      "correct": 0,
+      "explanation": "Insert: dp[i][j-1]. Delete: dp[i-1][j]. Replace: dp[i-1][j-1]. Plus 1 for the op. Base cases: dp[0][j]=j, dp[i][0]=i."
+    },
+    {
+      "id": "unique_paths_grid",
+      "topic": "dp",
+      "difficulty": 1,
+      "question": "Unique paths in m×n grid moving only right or down?",
+      "options": [
+        "Always m + n",
+        "m × n",
+        "2^(m+n)",
+        "C(m+n-2, m-1) — combinatorics — or DP dp[i][j] = dp[i-1][j] + dp[i][j-1]"
+      ],
+      "correct": 3,
+      "explanation": "Choose which (m-1) of the (m+n-2) total moves are 'down'. DP computes the same answer cell-by-cell."
+    },
+    {
+      "id": "house_robber_recurrence",
+      "topic": "dp",
+      "difficulty": 2,
+      "question": "House Robber (no two adjacent houses) recurrence?",
+      "options": [
+        "dp[i] = max(nums[i], nums[i-1])",
+        "dp[i] = dp[i-1] + nums[i]",
+        "Greedy: every other element",
+        "dp[i] = max(dp[i-1], dp[i-2] + nums[i])"
+      ],
+      "correct": 3,
+      "explanation": "Skip i (dp[i-1]) or take it (dp[i-2] + nums[i]). 'Every other' fails on inputs like [2,1,1,2]."
+    },
+    {
+      "id": "partition_equal_subset",
+      "topic": "dp",
+      "difficulty": 3,
+      "question": "Partition Equal Subset Sum reduces to which classic problem?",
+      "options": [
+        "0/1 Knapsack: can we hit target = total/2?",
+        "Merge intervals",
+        "LIS",
+        "Coin change"
+      ],
+      "correct": 0,
+      "explanation": "Total must be even; then ask if any subset sums to total/2. dp[c] = bool, build up using 0/1 knapsack pattern."
+    },
+    {
+      "id": "stock_buy_sell_one",
+      "topic": "dp",
+      "difficulty": 1,
+      "question": "Best Time to Buy/Sell Stock (one transaction) — approach?",
+      "options": [
+        "Track minimum price so far; max profit = price[i] - min_so_far",
+        "Two-pointer scan",
+        "Brute force every pair",
+        "Sort prices and take max - min"
+      ],
+      "correct": 0,
+      "explanation": "Sort doesn't work — buy must come before sell. Single pass tracking min gives O(n) time, O(1) space."
+    },
+    {
+      "id": "stock_buy_sell_unlimited",
+      "topic": "dp",
+      "difficulty": 1,
+      "question": "Best Time to Buy/Sell Stock with unlimited transactions — clean trick?",
+      "options": [
+        "Track only global min and max",
+        "Sort the prices",
+        "Sum of every positive (price[i] - price[i-1])",
+        "Need DP — no simple formula"
+      ],
+      "correct": 2,
+      "explanation": "Every positive delta is a profitable buy-yesterday-sell-today. Equivalent to capturing all 'up moves' on the price chart."
+    },
+    {
+      "id": "activity_selection_sort",
+      "topic": "greedy",
+      "difficulty": 2,
+      "question": "Activity Selection (max non-overlapping intervals) — greedy choice?",
+      "options": [
+        "Pick the earliest start time",
+        "Sort by length descending",
+        "Pick the shortest interval",
+        "Always pick the interval with the earliest end time"
+      ],
+      "correct": 3,
+      "explanation": "Earliest end leaves the most room for later activities. Sort by end ascending; pick if its start ≥ last chosen end."
+    },
+    {
+      "id": "jump_game_greedy",
+      "topic": "greedy",
+      "difficulty": 2,
+      "question": "Jump Game (can you reach the last index?) — greedy approach?",
+      "options": [
+        "DFS from index 0",
+        "Binary search on jump length",
+        "DP from the end backward",
+        "Track farthest reachable index; if i ever exceeds it, return false"
+      ],
+      "correct": 3,
+      "explanation": "max_reach = max(max_reach, i + nums[i]). If at some i we have max_reach < i, we're stuck. O(n) time, O(1) space."
+    },
+    {
+      "id": "jump_game_ii_greedy",
+      "topic": "greedy",
+      "difficulty": 3,
+      "question": "Jump Game II (minimum jumps to reach end) — efficient approach?",
+      "options": [
+        "DFS with memoization",
+        "DP — no greedy works",
+        "Sort by reach distance",
+        "BFS-like layers: track current jump's reach and farthest; bump count when crossing"
+      ],
+      "correct": 3,
+      "explanation": "Treat each jump as a BFS layer. When i passes the current end, increment jumps and set current end = farthest seen. O(n)."
+    },
+    {
+      "id": "gas_station_greedy",
+      "topic": "greedy",
+      "difficulty": 3,
+      "question": "Gas Station (find starting index, or -1) — key insight?",
+      "options": [
+        "Try every start O(n²)",
+        "Always start at the station with the most gas",
+        "If total gas ≥ total cost, a solution exists; restart candidate at i+1 whenever tank goes negative",
+        "Sort stations by gas"
+      ],
+      "correct": 2,
+      "explanation": "If you fail at i, no station between start and i can be the answer (each accumulated negative). Skip past i. Single pass O(n)."
+    },
+    {
+      "id": "fractional_vs_01_knapsack",
+      "topic": "greedy",
+      "difficulty": 2,
+      "question": "Why does greedy work for fractional knapsack but fail for 0/1?",
+      "options": [
+        "0/1 isn't NP-hard",
+        "They're identical",
+        "Fractional has fewer items",
+        "Fractions let you fill remaining capacity perfectly with the next-best ratio; 0/1 forces all-or-nothing"
+      ],
+      "correct": 3,
+      "explanation": "Sort by value/weight. Fractional: take in order, take fraction of last. 0/1 is NP-hard in general, requires pseudo-polynomial DP."
+    },
+    {
+      "id": "huffman_principle",
+      "topic": "greedy",
+      "difficulty": 3,
+      "question": "Huffman coding — what's the greedy step?",
+      "options": [
+        "Repeatedly merge the two least-frequent nodes (use a min-heap)",
+        "Build a balanced binary tree",
+        "Use fixed-length codes",
+        "Sort once and assign codes by index"
+      ],
+      "correct": 0,
+      "explanation": "Min-heap of weights; pop two, push their sum, repeat. O(n log n). Frequent symbols end up near the root → short codes."
+    },
+    {
+      "id": "bellman_ford_use",
+      "topic": "graphs",
+      "difficulty": 3,
+      "question": "When should you reach for Bellman-Ford instead of Dijkstra?",
+      "options": [
+        "Graph is unweighted",
+        "Graph is a DAG",
+        "Edges may have negative weights, or you need to detect negative cycles",
+        "You only need an approximate answer"
+      ],
+      "correct": 2,
+      "explanation": "V-1 relaxation passes, O(VE). A Vth pass that still relaxes detects a negative cycle. Dijkstra breaks on negative weights."
+    },
+    {
+      "id": "floyd_warshall_complexity",
+      "topic": "graphs",
+      "difficulty": 3,
+      "question": "Floyd-Warshall (all-pairs shortest paths) complexity?",
+      "options": [
+        "O(V²) time",
+        "O(VE)",
+        "O(V·E log V)",
+        "O(V³) time, O(V²) space"
+      ],
+      "correct": 3,
+      "explanation": "Triple loop: for each k, i, j try going through k. Handles negative weights (no negative cycles). On sparse graphs, V × Dijkstra can beat it."
+    },
+    {
+      "id": "kruskal_union_find",
+      "topic": "graphs",
+      "difficulty": 2,
+      "question": "Kruskal's MST algorithm — what data structure is essential?",
+      "options": [
+        "Adjacency matrix",
+        "Topological queue",
+        "Union-Find (to detect cycles fast)",
+        "Min-heap"
+      ],
+      "correct": 2,
+      "explanation": "Sort edges by weight; for each, add it if endpoints are in different components (union-find). O(E log E). Prim's instead uses a priority queue."
+    },
+    {
+      "id": "prim_priority_queue",
+      "topic": "graphs",
+      "difficulty": 2,
+      "question": "Prim's MST algorithm — characteristic data structure?",
+      "options": [
+        "Min-priority queue of edges crossing the current tree",
+        "Hash map of edge weights",
+        "Stack of visited vertices",
+        "Union-Find"
+      ],
+      "correct": 0,
+      "explanation": "Start anywhere; repeatedly add the cheapest edge crossing the cut. With a binary heap: O(E log V). Better for dense graphs than Kruskal."
+    },
+    {
+      "id": "cycle_detection_directed",
+      "topic": "graphs",
+      "difficulty": 3,
+      "question": "Detect a cycle in a directed graph?",
+      "options": [
+        "Topological sort succeeding implies a cycle",
+        "BFS with a visited set",
+        "DFS with three colors: white/gray/black; back-edge to gray means cycle",
+        "Union-Find"
+      ],
+      "correct": 2,
+      "explanation": "Two-color visited works for undirected, not directed. Equivalent: if Kahn's topological sort can't order all nodes, there's a cycle."
+    },
+    {
+      "id": "course_schedule_topo",
+      "topic": "graphs",
+      "difficulty": 2,
+      "question": "Course Schedule — can you finish all courses given prerequisites?",
+      "options": [
+        "BFS shortest path",
+        "Dijkstra's algorithm",
+        "Build a directed graph; check if it's a DAG via topological sort",
+        "Minimum spanning tree"
+      ],
+      "correct": 2,
+      "explanation": "Prereq A → B is edge A→B. Cycle = impossible. Course Schedule II asks for the actual ordering — same algorithm, return Kahn's queue order."
+    },
+    {
+      "id": "number_of_islands",
+      "topic": "graphs",
+      "difficulty": 1,
+      "question": "Number of Islands (connected groups of '1' in a grid)?",
+      "options": [
+        "DFS/BFS from each unvisited '1', marking visited; count starts",
+        "Trie of cell coordinates",
+        "Brute force pairs",
+        "Sort the cells"
+      ],
+      "correct": 0,
+      "explanation": "Each fresh '1' starts a new island; flood-fill marks the whole component. Union-Find also works and shines when islands change over time."
+    },
+    {
+      "id": "bipartite_check",
+      "topic": "graphs",
+      "difficulty": 2,
+      "question": "Check if a graph is bipartite?",
+      "options": [
+        "Union-Find",
+        "BFS/DFS 2-coloring: alternate colors; conflict = not bipartite",
+        "Sort vertices by degree",
+        "Check for triangles only"
+      ],
+      "correct": 1,
+      "explanation": "Bipartite iff no odd-length cycle. 2-coloring catches that. Union-Find variant unions neighbors with 'opposite' set; conflict = not bipartite."
+    },
+    {
+      "id": "word_ladder_bfs",
+      "topic": "graphs",
+      "difficulty": 3,
+      "question": "Word Ladder (shortest one-letter-swap chain) — approach?",
+      "options": [
+        "DFS from begin word",
+        "Longest common subsequence",
+        "BFS with generic patterns (h*t, *ot) for O(1) neighbor lookup",
+        "Sort words alphabetically"
+      ],
+      "correct": 2,
+      "explanation": "Generic patterns avoid the n²·L cost of pairwise comparisons. Bidirectional BFS halves the search frontier — common further optimization."
+    },
+    {
+      "id": "lca_binary_tree",
+      "topic": "trees",
+      "difficulty": 3,
+      "question": "Lowest Common Ancestor in a general binary tree (no parent pointers)?",
+      "options": [
+        "Build a parent map, find first common ancestor",
+        "Inorder traversal, pick middle",
+        "Both the recursive bubble-up and the parent-map approaches are valid",
+        "Recursive: if root is null/p/q return root; recurse both sides; if both non-null, root is LCA"
+      ],
+      "correct": 2,
+      "explanation": "Both the recursive approach and the parent-map approach are clean O(n) solutions. The recursive one is more elegant; parent-map is more flexible if you have many queries."
+    },
+    {
+      "id": "lca_bst",
+      "topic": "trees",
+      "difficulty": 2,
+      "question": "Lowest Common Ancestor in a BST — what extra trick can you use?",
+      "options": [
+        "Two DFSes, intersect paths",
+        "BFS level by level",
+        "Hash all ancestors",
+        "Walk down: if both p,q < root go left; both > root go right; otherwise root is LCA"
+      ],
+      "correct": 3,
+      "explanation": "BST ordering means the LCA is the first node where p and q split. O(h) time, O(1) space iteratively."
+    },
+    {
+      "id": "validate_bst_check",
+      "topic": "trees",
+      "difficulty": 2,
+      "question": "Validate a BST — what's the cleanest check?",
+      "options": [
+        "Sort the values and compare",
+        "Pass min/max bounds down recursively, OR check that in-order traversal is strictly increasing",
+        "Check root.left.val < root.val < root.right.val for every node",
+        "BFS by levels"
+      ],
+      "correct": 1,
+      "explanation": "Per-node local check is wrong — entire left subtree must be < root. Bound-passing fixes it. In-order strictly ascending is equivalent."
+    },
+    {
+      "id": "diameter_binary_tree",
+      "topic": "trees",
+      "difficulty": 2,
+      "question": "Diameter of a binary tree (longest path between any two nodes)?",
+      "options": [
+        "BFS level by level",
+        "Two DFSes from random leaves",
+        "DFS returning height; at each node update answer with left_height + right_height",
+        "Find the deepest leaf"
+      ],
+      "correct": 2,
+      "explanation": "The path can pass through any node; at that node, length = depth going left + depth going right. Single DFS, O(n)."
+    },
+    {
+      "id": "max_path_sum_tree",
+      "topic": "trees",
+      "difficulty": 3,
+      "question": "Binary Tree Maximum Path Sum (path can start/end anywhere)?",
+      "options": [
+        "Topological sort",
+        "Try every leaf-to-leaf path",
+        "BFS for longest path",
+        "DFS returning best one-sided gain (clip negatives at 0); update global with left_gain + node + right_gain"
+      ],
+      "correct": 3,
+      "explanation": "Tree DP. Return value (for parent's use) is best one-sided gain; the global answer can use both sides through this node."
+    },
+    {
+      "id": "construct_from_pre_in",
+      "topic": "trees",
+      "difficulty": 3,
+      "question": "Reconstruct a binary tree from preorder + inorder — key idea?",
+      "options": [
+        "First of preorder is root; locate it in inorder to split into left/right subtrees; recurse",
+        "Sort both and compare",
+        "Inorder alone is enough",
+        "BFS the preorder"
+      ],
+      "correct": 0,
+      "explanation": "Hash map of value → inorder index gives O(1) lookups, total O(n). Inorder alone can't reconstruct — you need a second traversal that anchors structure."
+    },
+    {
+      "id": "tree_serialize_approach",
+      "topic": "trees",
+      "difficulty": 3,
+      "question": "Serialize/deserialize a binary tree — simplest robust approach?",
+      "options": [
+        "BFS without nulls",
+        "Inorder only",
+        "Preorder traversal with explicit null markers",
+        "Sorted values"
+      ],
+      "correct": 2,
+      "explanation": "Preorder with 'null' tokens uniquely encodes the structure. Deserialize by recursively consuming the next token. BFS-with-nulls is the LeetCode default."
+    },
+    {
+      "id": "complete_tree_count",
+      "topic": "trees",
+      "difficulty": 3,
+      "question": "Count nodes in a complete binary tree faster than O(n)?",
+      "options": [
+        "Always O(n)",
+        "O(log² n): if left_height == right_height the subtree is full (2^h - 1); else recurse both",
+        "O(log n) with binary search on indices",
+        "BFS"
+      ],
+      "correct": 1,
+      "explanation": "Each call does O(log n) height work and recurses into at most one non-full side. Total O(log² n)."
+    },
+    {
+      "id": "median_data_stream",
+      "topic": "heaps",
+      "difficulty": 3,
+      "question": "Find Median from Data Stream — data structure?",
+      "options": [
+        "Single heap",
+        "BST",
+        "Two heaps: max-heap of lower half, min-heap of upper half; rebalance after each insert",
+        "Sorted array with binary insert"
+      ],
+      "correct": 2,
+      "explanation": "Tops of both heaps are the middle element(s). O(log n) insert, O(1) median."
+    },
+    {
+      "id": "merge_k_sorted_heap",
+      "topic": "heaps",
+      "difficulty": 3,
+      "question": "Merge K sorted lists in O(N log K) where N is total elements?",
+      "options": [
+        "Min-heap of (value, list_idx, node) — pop min, push its successor",
+        "Concatenate all and sort: O(N log N)",
+        "Pairwise merge in K rounds",
+        "DFS"
+      ],
+      "correct": 0,
+      "explanation": "Heap holds at most K items. Divide-and-conquer pairwise merge also achieves O(N log K) — log K rounds, each touching all N nodes."
+    },
+    {
+      "id": "sliding_window_max",
+      "topic": "sliding_window",
+      "difficulty": 3,
+      "question": "Sliding Window Maximum (max in each window of size k) in O(n)?",
+      "options": [
+        "Max-heap of size k",
+        "Monotonic decreasing deque of indices; pop from back while smaller, pop from front when out of window",
+        "Min-heap of size k",
+        "Sort each window"
+      ],
+      "correct": 1,
+      "explanation": "Deque holds candidates in decreasing order; front is always the window max. Each index pushed/popped once → O(n). Heap version is O(n log k)."
+    },
+    {
+      "id": "euclidean_gcd",
+      "topic": "math",
+      "difficulty": 1,
+      "question": "Euclidean algorithm for gcd(a, b)?",
+      "options": [
+        "Subtract smaller from larger repeatedly",
+        "Try every divisor up to min(a, b)",
+        "gcd(a, b) = gcd(b, a mod b); base case b == 0 returns a",
+        "Factor both and intersect"
+      ],
+      "correct": 2,
+      "explanation": "O(log min(a, b)). Subtraction also works but is far slower. lcm(a, b) = a · b / gcd(a, b)."
+    },
+    {
+      "id": "sieve_complexity",
+      "topic": "math",
+      "difficulty": 2,
+      "question": "Sieve of Eratosthenes finds all primes up to n in:",
+      "options": [
+        "O(√n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(n log log n) time, O(n) space"
+      ],
+      "correct": 3,
+      "explanation": "Sum of n/p over primes p sums to n log log n. Start crossing from p², and only sieve up to √n."
+    },
+    {
+      "id": "fast_pow_complexity",
+      "topic": "math",
+      "difficulty": 2,
+      "question": "Computing x^n via binary (fast) exponentiation runs in:",
+      "options": [
+        "O(log n) multiplications",
+        "O(1)",
+        "O(log² n)",
+        "O(n)"
+      ],
+      "correct": 0,
+      "explanation": "Square and multiply by halving the exponent. For modular exponentiation, take modulo after every multiply to keep numbers bounded."
+    },
+    {
+      "id": "count_bits_kernighan",
+      "topic": "bit_manipulation",
+      "difficulty": 2,
+      "question": "Count set bits in an integer using Kernighan's trick?",
+      "options": [
+        "Repeat n &= n - 1 until n == 0; count iterations",
+        "Right-shift and count least-significant bit",
+        "Convert to string and count '1's",
+        "Loop through 32 bit positions"
+      ],
+      "correct": 0,
+      "explanation": "Each n &= n-1 clears the lowest set bit. Loop runs only as many times as there are set bits — faster on sparse bitmasks."
+    },
+    {
+      "id": "swap_xor",
+      "topic": "bit_manipulation",
+      "difficulty": 2,
+      "question": "Swap two integers without a temp variable using XOR?",
+      "options": [
+        "a = a + b; b = a",
+        "a ^= b; b ^= a; a ^= b",
+        "Not possible without a temp",
+        "a = b; b = a"
+      ],
+      "correct": 1,
+      "explanation": "XOR trick. Arithmetic version (a += b; b = a - b; a -= b) also works but can overflow. In real code, just use a temp — clarity wins."
+    },
+    {
+      "id": "min_stack_design",
+      "topic": "stacks_queues",
+      "difficulty": 2,
+      "question": "Design a stack with O(1) push, pop, and getMin?",
+      "options": [
+        "Heap",
+        "Auxiliary stack tracking the running minimum at each level",
+        "Sort the stack on every push",
+        "Single stack with periodic rescans"
+      ],
+      "correct": 1,
+      "explanation": "Push to min-stack only when value ≤ current min. Pop from it when popping that value. Optimization: store (value − currentMin) encodings to use one stack."
+    },
+    {
+      "id": "histogram_largest_rect",
+      "topic": "stacks_queues",
+      "difficulty": 3,
+      "question": "Largest Rectangle in Histogram in O(n)?",
+      "options": [
+        "Monotonic increasing stack of indices; on pop, the popped bar is the rectangle's height",
+        "Sort bars and try each as height",
+        "DP on intervals",
+        "Brute force pairs"
+      ],
+      "correct": 0,
+      "explanation": "When the current bar is shorter, pop until it isn't; for each popped index, width is bounded by the previous index in the stack and the current. O(n) amortized."
+    },
+    {
+      "id": "queue_with_stacks",
+      "topic": "stacks_queues",
+      "difficulty": 2,
+      "question": "Queue implemented with two stacks — amortized cost of dequeue?",
+      "options": [
+        "Cannot be done",
+        "O(n) per call",
+        "O(1) amortized",
+        "O(log n)"
+      ],
+      "correct": 2,
+      "explanation": "Push to in-stack. To dequeue, if out-stack is empty, pour all from in→out (reversing order). Each element moves at most once → O(1) amortized."
+    },
+    {
+      "id": "reservoir_sampling",
+      "topic": "math",
+      "difficulty": 3,
+      "question": "Pick a uniform-random element from a stream of unknown length, O(1) memory?",
+      "options": [
+        "Wait for the stream to end, then pick random",
+        "Use a heap of size 1",
+        "Hash and pick smallest hash",
+        "Reservoir sampling: keep ith element with probability 1/i"
+      ],
+      "correct": 3,
+      "explanation": "After seeing item i, replace the kept one with probability 1/i. Inductively each of the n items ends up kept with probability 1/n."
+    },
+    {
+      "id": "fisher_yates_shuffle",
+      "topic": "math",
+      "difficulty": 2,
+      "question": "Uniformly random in-place shuffle of an array (Fisher-Yates)?",
+      "options": [
+        "Sort by random keys",
+        "Repeatedly swap two random indices n times",
+        "For i from n-1 down to 1, swap arr[i] with arr[random(0..i)]",
+        "Reverse and rotate"
+      ],
+      "correct": 2,
+      "explanation": "O(n), uniform over all n! permutations. The naive 'swap random pairs n times' is biased. Sort-by-random-keys works but is O(n log n) and trickier to prove uniform."
+    },
+    {
+      "id": "amortized_analysis",
+      "topic": "complexity",
+      "difficulty": 3,
+      "question": "Why is appending to a dynamic array (Python list) considered O(1) amortized?",
+      "options": [
+        "Doubling capacity on overflow spreads the O(n) copy cost across n cheap inserts",
+        "The OS allocates infinite memory upfront",
+        "It's actually O(log n)",
+        "Lists are linked"
+      ],
+      "correct": 0,
+      "explanation": "Aggregate analysis: n inserts do total work O(n) including resizes (1 + 2 + 4 + ... + n = 2n - 1). Per insert: O(1) amortized."
+    },
+    {
+      "id": "master_theorem",
+      "topic": "complexity",
+      "difficulty": 3,
+      "question": "Mergesort's recurrence T(n) = 2T(n/2) + O(n) — Master Theorem result?",
+      "options": [
+        "O(log n)",
+        "O(n²)",
+        "O(n log n) — work per level dominates equally across log n levels",
+        "O(n)"
+      ],
+      "correct": 2,
+      "explanation": "a=2, b=2, f(n)=n. log_b(a)=1, so f(n) = Θ(n^1) → case 2 → Θ(n log n). Master Theorem covers T(n) = aT(n/b) + f(n)."
+    },
+    {
+      "id": "np_complete_examples",
+      "topic": "complexity",
+      "difficulty": 3,
+      "question": "Which of these is NP-complete?",
+      "options": [
+        "Sorting",
+        "Detecting a cycle in a directed graph",
+        "Shortest path with non-negative edges",
+        "0/1 Knapsack (decision version)"
+      ],
+      "correct": 3,
+      "explanation": "0/1 Knapsack, SAT, Traveling Salesman (decision), Subset Sum, Graph Coloring, Vertex Cover, Hamiltonian Path. Knapsack has a pseudo-polynomial DP — polynomial in the value, not the input bit-length."
+    },
+    {
+      "id": "lfu_cache_design",
+      "topic": "design",
+      "difficulty": 3,
+      "question": "LFU cache with O(1) get and put — core data structure combo?",
+      "options": [
+        "Min-heap of (freq, key)",
+        "Hash map of key → node + hash map of frequency → doubly linked list of nodes at that freq + min-freq pointer",
+        "Sorted array",
+        "Single hash map"
+      ],
+      "correct": 1,
+      "explanation": "Heap-based LFU is O(log n). True O(1) needs two maps: one for keys, one for buckets-by-frequency. Track min-freq to evict in O(1)."
+    },
+    {
+      "id": "hit_counter_design",
+      "topic": "design",
+      "difficulty": 2,
+      "question": "Hit counter that returns count of hits in the past 5 minutes (300s)?",
+      "options": [
+        "Bloom filter",
+        "Sorted set of all hit timestamps",
+        "Single counter incremented per hit",
+        "Circular buffer of 300 (timestamp, count) buckets, indexed by t % 300"
+      ],
+      "correct": 3,
+      "explanation": "Each bucket holds (last_seen_timestamp, count). On read or write, lazily reset stale buckets. O(1) per op, O(300) space — independent of hit volume."
+    },
+    {
+      "id": "insert_delete_random",
+      "topic": "design",
+      "difficulty": 3,
+      "question": "Insert / Delete / GetRandom all in O(1) — data structure combo?",
+      "options": [
+        "Doubly linked list + hash map",
+        "Balanced BST",
+        "Min-heap",
+        "Hash map (value → array index) + dynamic array of values"
+      ],
+      "correct": 3,
+      "explanation": "GetRandom needs O(1) index access → array. Delete-by-value: swap with last element in array, pop, update map. Insert: append, record index."
+    },
+    {
+      "id": "url_shortener_idea",
+      "topic": "design",
+      "difficulty": 2,
+      "question": "Cleanest scheme to mint short URLs without collisions?",
+      "options": [
+        "MD5 hash and truncate",
+        "Random 6-char string and retry on collision",
+        "Auto-increment ID, encode as base62 (a-z A-Z 0-9) → 6-7 chars covers ~3.5 trillion URLs",
+        "User picks their own"
+      ],
+      "correct": 2,
+      "explanation": "Bijection between IDs and short codes — no collisions, no retries. Hashing risks collisions and isn't reversible. 62^7 ≈ 3.5 × 10¹²."
+    },
+    {
+      "id": "iterator_lazy",
+      "topic": "design",
+      "difficulty": 2,
+      "question": "Why prefer an iterator/generator over precomputing the whole sequence?",
+      "options": [
+        "They're equivalent",
+        "Required by the language",
+        "Iterators are always faster",
+        "Lazy evaluation: O(1) memory and the consumer can stop early"
+      ],
+      "correct": 3,
+      "explanation": "Critical for streams, infinite sequences, paginated APIs. Python's `yield` makes this trivial; the iterator pattern in OO languages does the same job."
+    },
+    {
+      "id": "autocomplete_design",
+      "topic": "design",
+      "difficulty": 3,
+      "question": "Autocomplete for top-3 most-frequent suggestions per prefix — design?",
+      "options": [
+        "Binary search on the dictionary",
+        "Hash map of prefix → sorted list",
+        "Sort all words on each query",
+        "Trie where each node stores (or recomputes) its top-K completions; insert updates ancestors"
+      ],
+      "correct": 3,
+      "explanation": "Trie traversal is O(L) for prefix lookup. Caching top-K at each node makes queries O(L+K). Updates touch L ancestors."
+    },
+    {
+      "id": "bloom_filter_purpose",
+      "topic": "hashing",
+      "difficulty": 3,
+      "question": "When is a Bloom filter the right data structure?",
+      "options": [
+        "Exact set membership",
+        "Range queries",
+        "Probabilistic 'definitely not present' / 'maybe present' membership tests with tiny memory",
+        "Sorted iteration"
+      ],
+      "correct": 2,
+      "explanation": "k hash functions, m-bit array. False positives possible, false negatives never. Used to skip disk lookups (DBs), CDN cache layers, malicious-URL filters."
+    },
+    {
+      "id": "consistent_hashing",
+      "topic": "hashing",
+      "difficulty": 3,
+      "question": "Consistent hashing solves what problem?",
+      "options": [
+        "Cryptographic security",
+        "Adding/removing servers in a distributed cache without remapping most keys",
+        "Faster hash computation",
+        "Avoiding hash collisions in a single map"
+      ],
+      "correct": 1,
+      "explanation": "Hash both keys and servers onto a ring; key goes to next clockwise server. Adding/removing one server only affects keys in its arc. Virtual nodes balance load."
+    },
+    {
+      "id": "hash_function_properties",
+      "topic": "hashing",
+      "difficulty": 2,
+      "question": "Most important property for a hash function used in a hash table?",
+      "options": [
+        "Cryptographic strength",
+        "Uniform distribution: keys spread evenly across buckets",
+        "Speed only",
+        "Deterministic only"
+      ],
+      "correct": 1,
+      "explanation": "Uniformity is what gives expected O(1) operations. Cryptographic strength is overkill (and slow); determinism is necessary but not sufficient."
+    },
+    {
+      "id": "two_d_prefix_sum",
+      "topic": "prefix_sum",
+      "difficulty": 3,
+      "question": "2D range-sum query on a static matrix in O(1) after preprocessing — formula?",
+      "options": [
+        "P[r2+1][c2+1] only",
+        "Sum elements in the rectangle",
+        "sum(r1..r2, c1..c2) = P[r2+1][c2+1] - P[r1][c2+1] - P[r2+1][c1] + P[r1][c1]",
+        "P[r2][c2] - P[r1][c1]"
+      ],
+      "correct": 2,
+      "explanation": "Inclusion-exclusion. Build P[i][j] = sum of submatrix from (0,0) to (i-1,j-1). Useful for matrix region queries."
+    },
+    {
+      "id": "difference_array",
+      "topic": "prefix_sum",
+      "difficulty": 3,
+      "question": "Apply many range-add updates [l, r, +v] to an array, then read final values — efficient way?",
+      "options": [
+        "Difference array: diff[l] += v, diff[r+1] -= v; final pass = prefix sum of diff",
+        "Segment tree with lazy propagation",
+        "Sorted set of updates",
+        "Apply each update directly"
+      ],
+      "correct": 0,
+      "explanation": "O(1) per update + O(n) finalization, vs O(n) per update naively. Lazy segment tree is needed only for interleaved updates and queries."
+    },
+    {
+      "id": "stability_concept",
+      "topic": "sorting",
+      "difficulty": 2,
+      "question": "What does it mean for a sort to be 'stable'?",
+      "options": [
+        "It always runs in the same time",
+        "It uses constant memory",
+        "Equal elements keep their relative order from the input",
+        "It works on any data type"
+      ],
+      "correct": 2,
+      "explanation": "Mergesort, insertion sort, Timsort: stable. Quicksort, heapsort: not stable by default. Matters when sorting by multiple keys in passes."
+    },
+    {
+      "id": "counting_sort_use",
+      "topic": "sorting",
+      "difficulty": 2,
+      "question": "When is counting sort a good choice?",
+      "options": [
+        "Always — it's the fastest sort",
+        "Floating-point numbers",
+        "Strings of any length",
+        "Integer keys with small known range k → O(n + k) time, beats comparison sort's O(n log n) lower bound"
+      ],
+      "correct": 3,
+      "explanation": "Comparison sorts can't beat O(n log n). Counting sort (and radix, bucket) sidestep that by exploiting key structure. Bad when k ≫ n."
+    },
+    {
+      "id": "radix_sort_use",
+      "topic": "sorting",
+      "difficulty": 3,
+      "question": "Radix sort sorts n d-digit numbers (base b) in:",
+      "options": [
+        "O(d · (n + b)) — apply stable counting sort per digit",
+        "O(n)",
+        "O(n²)",
+        "O(n log n)"
+      ],
+      "correct": 0,
+      "explanation": "Process digits from least to most significant using a stable sort. With fixed-width keys, d is constant → O(n) effectively."
+    },
+    {
+      "id": "heapsort_in_place",
+      "topic": "sorting",
+      "difficulty": 2,
+      "question": "Heapsort's time and space complexity?",
+      "options": [
+        "O(n) time",
+        "O(n log n) time, O(n) space",
+        "O(n log n) time, O(1) extra space, in place",
+        "O(n²) time"
+      ],
+      "correct": 2,
+      "explanation": "Heapify in place (O(n)), then extract max n times (O(n log n)). Worst-case O(n log n) — unlike quicksort. Not stable."
+    },
+    {
+      "id": "external_sort",
+      "topic": "sorting",
+      "difficulty": 3,
+      "question": "Sort 100 GB of data on a machine with 4 GB RAM — approach?",
+      "options": [
+        "External merge sort: split into chunks that fit in RAM, sort each, then K-way merge from disk",
+        "Won't work — need more RAM",
+        "Hash-based partitioning only",
+        "Quicksort across the whole file"
+      ],
+      "correct": 0,
+      "explanation": "Two-phase: produce sorted runs, then merge with a min-heap of file readers. Database engines and Hadoop's shuffle use the same idea."
+    },
+    {
+      "id": "binary_search_on_answer",
+      "topic": "binary_search",
+      "difficulty": 3,
+      "question": "When is 'binary search on the answer' the right tool?",
+      "options": [
+        "When you can phrase the problem as: is answer x feasible? — and feasibility is monotonic in x",
+        "Only on arrays",
+        "Always for sorted data",
+        "Only with O(log n) feasibility checks"
+      ],
+      "correct": 0,
+      "explanation": "Aggressive Cows, Capacity to Ship Packages, Split Array Largest Sum. Binary search the answer space; for each candidate run an O(n) feasibility check."
+    },
+    {
+      "id": "lower_upper_bound",
+      "topic": "binary_search",
+      "difficulty": 3,
+      "question": "lower_bound vs upper_bound on a sorted array for value x?",
+      "options": [
+        "Unrelated to binary search",
+        "lower_bound: first index ≥ x; upper_bound: first index > x",
+        "Both return the same thing",
+        "Lower returns smallest, upper returns largest"
+      ],
+      "correct": 1,
+      "explanation": "Difference between them is the count of x. Both use half-open intervals to avoid off-by-ones. Python: bisect_left, bisect_right."
+    },
+    {
+      "id": "sqrt_binary_search",
+      "topic": "binary_search",
+      "difficulty": 2,
+      "question": "Compute integer sqrt(x) without using built-in sqrt?",
+      "options": [
+        "Newton's method only",
+        "Binary search in [0, x] for largest mid with mid·mid ≤ x",
+        "Loop while result² < x and increment",
+        "Linear scan from 0"
+      ],
+      "correct": 1,
+      "explanation": "O(log x) compared to O(√x) for linear. Watch for overflow on mid·mid — use mid ≤ x/mid instead in fixed-width languages."
+    },
+    {
+      "id": "find_peak_element",
+      "topic": "binary_search",
+      "difficulty": 3,
+      "question": "Find any peak (nums[i] > both neighbors) in an unsorted array in O(log n)?",
+      "options": [
+        "Sort first",
+        "Linear scan",
+        "Binary search: if nums[mid] < nums[mid+1], peak is on the right; else on the left (including mid)",
+        "Cannot be done in O(log n)"
+      ],
+      "correct": 2,
+      "explanation": "Walking 'uphill' always reaches a peak. The ascending side must contain one. Boundary indexes treated as -∞."
+    },
+    {
+      "id": "copy_random_pointer",
+      "topic": "linked_lists",
+      "difficulty": 3,
+      "question": "Deep-copy a linked list with a 'random' pointer to any node, in O(1) extra space?",
+      "options": [
+        "Recursion with memoization",
+        "Interleave: insert each clone right after its original; set random pointers via orig.random.next; finally split",
+        "Two passes building parallel lists",
+        "Hash map original → clone"
+      ],
+      "correct": 1,
+      "explanation": "After interleaving, clone(orig).random = orig.random.next. Then unweave the two lists. Hash-map version is also O(n) but uses O(n) space."
+    },
+    {
+      "id": "palindrome_linked_list",
+      "topic": "linked_lists",
+      "difficulty": 2,
+      "question": "Palindrome linked list check in O(n) time and O(1) space?",
+      "options": [
+        "Recursion",
+        "Push values onto stack, compare",
+        "Convert to array and use two pointers",
+        "Find middle (slow/fast), reverse second half, compare with first half"
+      ],
+      "correct": 3,
+      "explanation": "Three classic linked-list techniques composed: slow/fast for middle, in-place reversal, two-pointer compare. Optionally restore the list afterward."
+    },
+    {
+      "id": "intersection_two_lists",
+      "topic": "linked_lists",
+      "difficulty": 2,
+      "question": "Find intersection node of two singly linked lists, O(1) space?",
+      "options": [
+        "Hash set of nodes from list A",
+        "Compare lengths and offset, then walk in lockstep",
+        "Two pointers; when each hits end, redirect to the OTHER list's head — they meet at the intersection (or both at null)",
+        "Reverse both"
+      ],
+      "correct": 2,
+      "explanation": "After at most |A| + |B| steps, the pointers have walked equal distances and either meet at the intersection or both at null. Length-offset is also O(1) space and works."
+    },
+    {
+      "id": "reorder_list",
+      "topic": "linked_lists",
+      "difficulty": 3,
+      "question": "Reorder list L0 → L1 → ... → Ln-1 → Ln into L0 → Ln → L1 → Ln-1 → L2 → Ln-2 ...?",
+      "options": [
+        "Convert to array and rebuild",
+        "Recursion",
+        "Stack-based reversal",
+        "Find middle, reverse second half, then merge the two halves alternately"
+      ],
+      "correct": 3,
+      "explanation": "Three-phase composition again: middle (slow/fast), reverse, merge. O(n) time, O(1) space."
+    },
+    {
+      "id": "n_queens_approach",
+      "topic": "backtracking",
+      "difficulty": 3,
+      "question": "N-Queens — efficient state to track for O(1) attack checking?",
+      "options": [
+        "Sort columns",
+        "Three sets: used columns, used 'r+c' diagonals, used 'r-c' diagonals",
+        "Brute force all permutations",
+        "2D board, scan on every place attempt"
+      ],
+      "correct": 1,
+      "explanation": "Each diagonal has constant r+c (anti-diagonal) or r-c (main diagonal). Place row by row; check three sets in O(1)."
+    },
+    {
+      "id": "sudoku_solver",
+      "topic": "backtracking",
+      "difficulty": 3,
+      "question": "Sudoku solver — pruning state to keep?",
+      "options": [
+        "DP table",
+        "Sort cells by constraints",
+        "Bloom filter",
+        "For each row, column, and 3×3 box: a set of used digits"
+      ],
+      "correct": 3,
+      "explanation": "27 sets total (9 rows + 9 cols + 9 boxes). For each empty cell, valid digits = 1-9 minus the union of those three sets. Backtrack on dead ends."
+    },
+    {
+      "id": "word_search_grid",
+      "topic": "backtracking",
+      "difficulty": 2,
+      "question": "Word Search in a grid — clean way to avoid revisiting cells in current path?",
+      "options": [
+        "Pass a copy of grid in each call",
+        "Mutate grid[r][c] to a sentinel during recursion, restore on backtrack",
+        "Hash the path",
+        "Use a global visited set keyed by recursion depth"
+      ],
+      "correct": 1,
+      "explanation": "Mutating in place is O(1) per call vs hash-set O(1) but with higher constants. Restore on the way out so siblings see the original grid."
+    },
+    {
+      "id": "palindrome_partitioning",
+      "topic": "backtracking",
+      "difficulty": 3,
+      "question": "Palindrome Partitioning (all ways to split string into palindromes) — optimization?",
+      "options": [
+        "Sliding window",
+        "Precompute is_palindrome[i][j] with DP; backtrack only into valid prefixes",
+        "Brute force every cut",
+        "Sort the characters first"
+      ],
+      "correct": 1,
+      "explanation": "DP table: O(n²) space, O(1) palindrome check during backtracking. Cuts the recursion's per-level work from O(n) to O(1)."
+    },
+    {
+      "id": "lcs_recurrence",
+      "topic": "dp",
+      "difficulty": 2,
+      "question": "Longest Common Subsequence recurrence on s[i] and t[j]?",
+      "options": [
+        "Edit distance",
+        "min(s, t) length",
+        "If s[i] == t[j]: 1 + dp[i-1][j-1]; else max(dp[i-1][j], dp[i][j-1])",
+        "Hamming distance"
+      ],
+      "correct": 2,
+      "explanation": "O(m·n) time and space; can be reduced to O(min(m,n)) space with rolling arrays. Distinct from longest common substring (must be contiguous)."
+    },
+    {
+      "id": "regex_match_dp",
+      "topic": "dp",
+      "difficulty": 3,
+      "question": "Regex match (with '.' and '*') against a string — DP shape?",
+      "options": [
+        "Trie",
+        "Two pointers",
+        "Greedy left-to-right",
+        "dp[i][j] = match of s[..i] vs p[..j]; tricky case is '*' which means 0 or more of preceding char"
+      ],
+      "correct": 3,
+      "explanation": "When p[j-1]=='*': dp[i][j] = dp[i][j-2] (zero) OR (s[i-1] matches p[j-2] AND dp[i-1][j]) (one or more). The 'star eats backwards' is the gotcha."
+    },
+    {
+      "id": "wildcard_match_dp",
+      "topic": "dp",
+      "difficulty": 3,
+      "question": "Wildcard match with '?' (one any char) and '*' (any sequence) — recurrence?",
+      "options": [
+        "Trie of patterns",
+        "Greedy works",
+        "Same as regex *",
+        "When p[j-1]=='*': dp[i][j] = dp[i][j-1] (* matches empty) OR dp[i-1][j] (* matches one more)"
+      ],
+      "correct": 3,
+      "explanation": "Wildcard '*' is simpler than regex '*' — it matches any sequence, not 'zero or more of previous char'. Greedy with backtracking also works (record last *)."
+    },
+    {
+      "id": "burst_balloons_interval",
+      "topic": "dp",
+      "difficulty": 3,
+      "question": "Burst Balloons (max coins) — why is straight left-to-right DP wrong?",
+      "options": [
+        "It actually works",
+        "Need a heap",
+        "It's solvable greedily",
+        "The right state is 'last balloon to burst in interval (i,j)' — neighbors of i and j stay fixed"
+      ],
+      "correct": 3,
+      "explanation": "Interval DP. Iterate by interval length; for each (i,j), pick the LAST balloon k to burst — its neighbors are nums[i] and nums[j]. O(n³)."
+    },
+    {
+      "id": "max_product_subarray",
+      "topic": "dp",
+      "difficulty": 3,
+      "question": "Maximum Product Subarray — why won't a Kadane analogue suffice?",
+      "options": [
+        "Two pointers",
+        "Products always grow, just take all",
+        "Sort first",
+        "Negative numbers flip min to max; you need to track BOTH running min and max at each step"
+      ],
+      "correct": 3,
+      "explanation": "current_max = max(nums[i], nums[i]·prev_max, nums[i]·prev_min); same for current_min with min(). A negative × prev_min can become the new max."
+    },
+    {
+      "id": "decode_ways",
+      "topic": "dp",
+      "difficulty": 2,
+      "question": "Decode Ways ('1' → A, ..., '26' → Z) — recurrence shape?",
+      "options": [
+        "Always 2^n",
+        "Fibonacci",
+        "Like climbing stairs: dp[i] = (dp[i-1] if s[i-1] != '0') + (dp[i-2] if s[i-2..i-1] in 10..26)",
+        "Catalan"
+      ],
+      "correct": 2,
+      "explanation": "Similar to climbing stairs but with validity gates: '0' alone is invalid; pairs like '06' are invalid; '27'-'99' (except multi-digit forms) skip the two-step."
+    },
+    {
+      "id": "level_order_bfs",
+      "topic": "trees",
+      "difficulty": 1,
+      "question": "Level-order traversal of a binary tree by levels (each level as its own list)?",
+      "options": [
+        "DFS pre-order",
+        "Flatten and partition",
+        "Sort nodes by depth",
+        "BFS with a queue; on each iteration process exactly len(queue) nodes (current level size)"
+      ],
+      "correct": 3,
+      "explanation": "Snapshot the queue size at the start of each iteration — that's the current level's count. Pop exactly that many before the next level appears."
+    },
+    {
+      "id": "zigzag_level_order",
+      "topic": "trees",
+      "difficulty": 2,
+      "question": "Zigzag level order traversal — easiest tweak on BFS?",
+      "options": [
+        "Use two stacks alternating",
+        "Sort nodes by index",
+        "Track a direction flag per level; reverse the level's list when going right-to-left",
+        "Build the tree differently"
+      ],
+      "correct": 2,
+      "explanation": "Standard BFS plus a boolean toggle. Two-stack version is also classic and avoids reversing — push children in opposite child-order per level."
+    },
+    {
+      "id": "right_side_view",
+      "topic": "trees",
+      "difficulty": 2,
+      "question": "Binary Tree Right Side View?",
+      "options": [
+        "Walk only the right spine",
+        "Inorder traversal",
+        "BFS level-order, take the LAST node at each level — or DFS visiting right child first, recording first-seen at each depth",
+        "Sort nodes by column"
+      ],
+      "correct": 2,
+      "explanation": "'Right spine' is wrong — a left subtree can be visible if the right side is shallower. Either approach handles that correctly."
+    },
+    {
+      "id": "invert_tree",
+      "topic": "trees",
+      "difficulty": 1,
+      "question": "Invert a binary tree (mirror it)?",
+      "options": [
+        "Sort nodes",
+        "BFS and reverse each level's order",
+        "Reverse traversal output",
+        "Recursively swap left and right children at every node"
+      ],
+      "correct": 3,
+      "explanation": "Two lines of recursion, plus a base case. BFS approach also works and is iterative. Famously the question that prompted the Homebrew tweet."
+    },
+    {
+      "id": "symmetric_tree",
+      "topic": "trees",
+      "difficulty": 2,
+      "question": "Check if a binary tree is symmetric (mirror image of itself)?",
+      "options": [
+        "Inorder traversal palindrome check",
+        "Mirror the tree, then check equality",
+        "Compare left and right subtrees structurally",
+        "Recurse on (left.left, right.right) AND (left.right, right.left); compare values pairwise"
+      ],
+      "correct": 3,
+      "explanation": "Inorder palindrome fails on cases like [1,2,2,2,null,2] which is not symmetric but has palindromic inorder. The pair-recursion is the only correct shape."
+    },
+    {
+      "id": "tarjan_scc",
+      "topic": "graphs",
+      "difficulty": 3,
+      "question": "Tarjan's strongly-connected-components algorithm tracks what during DFS?",
+      "options": [
+        "disc[v] = discovery time, low[v] = min discoverable from v's subtree (including back edges)",
+        "Two colors",
+        "Topological index",
+        "Just visited / not visited"
+      ],
+      "correct": 0,
+      "explanation": "When low[v] == disc[v], v is the root of an SCC; pop the explicit stack down to v. Single DFS, O(V + E). Kosaraju does it with two DFS passes."
+    },
+    {
+      "id": "articulation_points",
+      "topic": "graphs",
+      "difficulty": 3,
+      "question": "Articulation points (cut vertices) in an undirected graph — DFS condition?",
+      "options": [
+        "Non-root v is articulation if some child c has low[c] >= disc[v]; root is articulation iff it has 2+ DFS children",
+        "Any node on a cycle",
+        "Any node with degree > 2",
+        "Leaves only"
+      ],
+      "correct": 0,
+      "explanation": "low[c] ≥ disc[v] means c can't reach above v without going through v. Bridges use a strict inequality: low[c] > disc[v]."
+    },
+    {
+      "id": "eulerian_path",
+      "topic": "graphs",
+      "difficulty": 3,
+      "question": "Undirected graph has an Eulerian path (uses every edge exactly once) iff:",
+      "options": [
+        "Connected (on edges) AND exactly 0 or 2 vertices of odd degree",
+        "Graph is bipartite",
+        "Graph is a tree",
+        "All vertices have even degree"
+      ],
+      "correct": 0,
+      "explanation": "0 odd-degree vertices → Eulerian circuit (closed). 2 odd-degree → Eulerian path between them. Hierholzer's algorithm finds one in O(E)."
+    },
+    {
+      "id": "zero_one_bfs",
+      "topic": "graphs",
+      "difficulty": 3,
+      "question": "Shortest path with edge weights of only 0 or 1 — what beats Dijkstra?",
+      "options": [
+        "Bellman-Ford",
+        "0-1 BFS: deque; push 0-weight edges to front, 1-weight to back. O(V + E)",
+        "Floyd-Warshall",
+        "DFS"
+      ],
+      "correct": 1,
+      "explanation": "Deque keeps the queue sorted by distance for free. Avoids the log factor a heap would add. Useful in grid problems where moves cost 0 or 1."
+    },
+    {
+      "id": "task_scheduler",
+      "topic": "heaps",
+      "difficulty": 3,
+      "question": "Task Scheduler (same task needs n cooldown between runs) — approach?",
+      "options": [
+        "DP on schedule positions",
+        "Min-heap simulation only",
+        "Always n × tasks.length",
+        "Greedy: count frequencies; answer = max((max_freq − 1)(n + 1) + count_of_max_freq, len(tasks))"
+      ],
+      "correct": 3,
+      "explanation": "Picture (max_freq − 1) full slots of length n+1 + a final partial. The other tasks fill idle gaps; if they don't, pad with idles. The max with len(tasks) handles 'no idle needed'."
+    },
+    {
+      "id": "reorganize_string",
+      "topic": "heaps",
+      "difficulty": 3,
+      "question": "Reorganize String (no two adjacent chars equal) — approach?",
+      "options": [
+        "Max-heap by frequency; pop two distinct characters at a time, append, decrement, push back",
+        "DP on positions",
+        "Sort and split",
+        "Greedy left-to-right"
+      ],
+      "correct": 0,
+      "explanation": "Possible iff max_freq ≤ (n+1)/2. Always pop the TWO most frequent so you never repeat the previous char. Or place the most frequent at even indices first."
+    },
+    {
+      "id": "decode_string",
+      "topic": "stacks_queues",
+      "difficulty": 3,
+      "question": "Decode String like '3[a2[c]]' → 'accaccacc' — data structure?",
+      "options": [
+        "Queue",
+        "Single regex",
+        "Two stacks (count stack, string stack) — push on '[', pop and multiply on ']'",
+        "Recursion only"
+      ],
+      "correct": 2,
+      "explanation": "Iterate; build current count and current string; on '[' push both and reset; on ']' pop and prepend, replicate current. Recursion is also clean if you pass an index."
+    },
+    {
+      "id": "asteroid_collision",
+      "topic": "stacks_queues",
+      "difficulty": 2,
+      "question": "Asteroid Collision — how does the stack approach work?",
+      "options": [
+        "Heap by size",
+        "Two pointers",
+        "Stack of survivors; on a left-moving asteroid, pop right-moving survivors that are smaller; cancel if equal; survive if all popped",
+        "Sort by size"
+      ],
+      "correct": 2,
+      "explanation": "Only a left-moving (negative) one can collide with the stack top. Carefully handle equal-magnitude (both die) and the 'no collisions' fast path."
+    },
+    {
+      "id": "simplify_path",
+      "topic": "stacks_queues",
+      "difficulty": 1,
+      "question": "Simplify a Unix path like '/a/./b/../../c/' — approach?",
+      "options": [
+        "Recursion",
+        "Regex replace",
+        "Two pointers",
+        "Split on '/'; stack: push regular tokens, pop on '..', skip '' and '.'"
+      ],
+      "correct": 3,
+      "explanation": "Tokenize, treat the stack as the resolved path components. Join with '/' at the end and prepend '/'."
+    },
+    {
+      "id": "atoi_implementation",
+      "topic": "strings",
+      "difficulty": 2,
+      "question": "Implementing atoi (string → int) — what's the order of edge cases?",
+      "options": [
+        "Skip whitespace → optional sign → digits → clamp to int range",
+        "Treat the whole string as digits",
+        "Use float() and cast",
+        "Skip whitespace → digits → optional sign → return"
+      ],
+      "correct": 0,
+      "explanation": "Stop at first non-digit after the sign. Clamping (saturate at INT_MAX/INT_MIN) is the part most candidates miss. No exception for non-digits."
+    },
+    {
+      "id": "roman_to_integer",
+      "topic": "strings",
+      "difficulty": 1,
+      "question": "Roman to integer — clean approach?",
+      "options": [
+        "Lookup pairs only (IV, IX, XL, ...)",
+        "Hard to do without recursion",
+        "Sum each value; subtract twice if a smaller numeral precedes a larger one",
+        "Build a parser"
+      ],
+      "correct": 2,
+      "explanation": "Single pass. Equivalent: walk left to right, add v[i]; if v[i] < v[i+1], subtract 2·v[i] (since you already added it once)."
+    },
+    {
+      "id": "happy_number",
+      "topic": "math",
+      "difficulty": 2,
+      "question": "Happy Number (sum-of-squares-of-digits eventually reaches 1) — efficient cycle detection?",
+      "options": [
+        "Recursion limit",
+        "Sort digits",
+        "Hash set of seen sums",
+        "Floyd's tortoise-and-hare on the squaring sequence"
+      ],
+      "correct": 3,
+      "explanation": "Either approach works. Floyd's uses O(1) extra space; hash set is more readable but O(n) space. Non-happy numbers fall into a known cycle."
+    },
+    {
+      "id": "pow_negative",
+      "topic": "math",
+      "difficulty": 2,
+      "question": "Implement pow(x, n) for any integer n — handling negatives?",
+      "options": [
+        "Negative n always returns 0",
+        "Multiply x by itself n times",
+        "Use logarithms",
+        "For n < 0: compute pow(1/x, -n), watch for INT_MIN overflow when negating"
+      ],
+      "correct": 3,
+      "explanation": "Fast-power loop on |n|. INT_MIN gotcha: -INT_MIN overflows in fixed-width languages — cast to wider type first or use a long for the exponent."
+    },
+    {
+      "id": "excel_column_number",
+      "topic": "math",
+      "difficulty": 2,
+      "question": "Excel column letters → number ('A'=1, 'Z'=26, 'AA'=27, ...) — what's the gotcha?",
+      "options": [
+        "It's base 27",
+        "Brute force the answer",
+        "It's almost base-26, but with NO zero — every letter is 1..26, not 0..25",
+        "Use base 26 directly with 'A'=0"
+      ],
+      "correct": 2,
+      "explanation": "result = result * 26 + (c - 'A' + 1). 'AA' = 27 not 26 because 'A' is 1. The reverse direction has a similar 'subtract 1 before mod' twist."
+    },
+    {
+      "id": "move_zeroes",
+      "topic": "two_pointers",
+      "difficulty": 1,
+      "question": "Move Zeroes to the end of an array, in place, preserving order of non-zeros?",
+      "options": [
+        "Use a queue",
+        "Two pointers: write index for non-zeros; copy them forward; fill the rest with zeros",
+        "Bubble zeros to the end",
+        "Sort with zero as largest"
+      ],
+      "correct": 1,
+      "explanation": "O(n) time, O(1) space. Single pass with write/read pointers. The 'swap' variant avoids the second fill pass."
+    },
+    {
+      "id": "remove_duplicates_sorted",
+      "topic": "two_pointers",
+      "difficulty": 1,
+      "question": "Remove duplicates from a sorted array in place, return new length?",
+      "options": [
+        "Use a hash set",
+        "Write pointer w; for each read r, if nums[r] != nums[w-1] write nums[r] at w and increment",
+        "Sort again",
+        "Two passes"
+      ],
+      "correct": 1,
+      "explanation": "Sortedness means duplicates are adjacent. O(n) time, O(1) space. Variant 'allow at most 2 duplicates' compares against nums[w-2] instead."
+    },
+    {
+      "id": "squares_sorted_array",
+      "topic": "two_pointers",
+      "difficulty": 2,
+      "question": "Sort the squares of a sorted array (containing negatives) in O(n)?",
+      "options": [
+        "Single forward scan",
+        "Square then sort: O(n log n)",
+        "Heap",
+        "Two pointers from both ends, picking the larger square and writing into output back-to-front"
+      ],
+      "correct": 3,
+      "explanation": "The largest square is at one end or the other. Write the merged result from the back. Plain sort is O(n log n) — strictly worse on already-sorted-ish input."
+    },
+    {
+      "id": "valid_parentheses",
+      "topic": "stacks_queues",
+      "difficulty": 1,
+      "question": "Validate a string of brackets like '()[]{}' — approach?",
+      "options": [
+        "Stack: push opens; on close, pop and verify it matches",
+        "Sort and compare halves",
+        "Count of each bracket type",
+        "Regex"
+      ],
+      "correct": 0,
+      "explanation": "Counting fails on mixed types like '([)]'. Stack version is O(n) time, O(n) space. Add a leading sentinel to avoid empty-stack checks if you like."
+    },
+    {
+      "id": "kth_smallest_bst",
+      "topic": "trees",
+      "difficulty": 2,
+      "question": "Kth smallest element in a BST?",
+      "options": [
+        "Sort all values",
+        "Pre-order then take kth",
+        "BFS and sort",
+        "In-order traversal — stop after k elements"
+      ],
+      "correct": 3,
+      "explanation": "In-order on a BST is sorted. Iterative version with an explicit stack lets you stop early. Augmenting nodes with subtree sizes gets you O(log n) for repeated queries."
+    },
+    {
+      "id": "longest_consecutive_sequence",
+      "topic": "hashing",
+      "difficulty": 3,
+      "question": "Longest Consecutive Sequence in an unsorted array, in O(n)?",
+      "options": [
+        "Sort and scan: O(n log n)",
+        "DP on indices",
+        "Hash set of all values; only start counting from a number whose predecessor isn't in the set",
+        "Two pointers"
+      ],
+      "correct": 2,
+      "explanation": "The 'predecessor check' guarantees each sequence is counted only from its smallest element — total work across all starts is O(n)."
+    },
+    {
+      "id": "spiral_matrix",
+      "topic": "arrays",
+      "difficulty": 2,
+      "question": "Spiral order traversal of a matrix — control structure?",
+      "options": [
+        "Recursive layer peel",
+        "Maintain four boundaries (top, bottom, left, right); shrink one after each side is consumed",
+        "Hash visited cells",
+        "DFS with direction stack"
+      ],
+      "correct": 1,
+      "explanation": "Loop while boundaries don't cross. After each side, increment/decrement the corresponding boundary. Watch out for the 'last row/column not duplicated' check on thin rectangles."
+    },
+    {
+      "id": "set_matrix_zeroes",
+      "topic": "arrays",
+      "difficulty": 3,
+      "question": "Set entire row and column to 0 if any element is 0, in O(1) extra space?",
+      "options": [
+        "Two passes with hash sets",
+        "DFS flood fill",
+        "Use the first row and first column themselves as zero-flags; track first row/col separately with two booleans",
+        "O(m+n) marker arrays"
+      ],
+      "correct": 2,
+      "explanation": "Naive marker arrays are O(m+n). The trick is reusing the matrix's own first row and column to record which rows/cols need zeroing — but you need two extra flags for those rows themselves."
+    },
+    {
+      "id": "first_missing_positive",
+      "topic": "arrays",
+      "difficulty": 3,
+      "question": "First Missing Positive integer in O(n) time and O(1) space?",
+      "options": [
+        "Sort: O(n log n)",
+        "Hash set of values",
+        "Binary search",
+        "Place each value v in array index v-1 via swaps; first index where nums[i] != i+1 is the answer"
+      ],
+      "correct": 3,
+      "explanation": "Cyclic in-place sort. Only values in [1, n] matter (anything else, ignore). After placement, scan for the first 'wrong' slot."
+    },
+    {
+      "id": "subarray_product_less_k",
+      "topic": "sliding_window",
+      "difficulty": 2,
+      "question": "Count subarrays with product less than K (positive numbers) — approach?",
+      "options": [
+        "Sliding window: shrink while product >= K; answer adds (right - left + 1) per step",
+        "Brute force",
+        "Sort and binary search",
+        "Prefix product hash map"
+      ],
+      "correct": 0,
+      "explanation": "Each step, the number of valid subarrays ENDING at right is (right − left + 1). Works only for strictly positive nums (product is monotonic with size)."
+    },
+    {
+      "id": "meeting_rooms_count",
+      "topic": "intervals",
+      "difficulty": 3,
+      "question": "Minimum meeting rooms needed for given intervals — clean approach?",
+      "options": [
+        "Brute force pair-overlap check",
+        "Single hash map of times",
+        "Sort by length",
+        "Sort by start; min-heap of end times; pop expired ends before each new start; max heap size = answer"
+      ],
+      "correct": 3,
+      "explanation": "Heap size at any moment = concurrent meetings. Equivalent: separately sort starts and ends and sweep two pointers — same O(n log n)."
+    },
+    {
+      "id": "insert_interval",
+      "topic": "intervals",
+      "difficulty": 2,
+      "question": "Insert a new interval into a sorted list of non-overlapping intervals?",
+      "options": [
+        "One pass: copy intervals ending before new start, merge those that overlap, then copy the rest",
+        "Use a balanced BST",
+        "Sort everything again",
+        "Binary search and split"
+      ],
+      "correct": 0,
+      "explanation": "Three phases. While merging, expand the new interval to cover all overlaps. O(n) time, O(n) output space."
+    },
+    {
+      "id": "non_overlapping_intervals",
+      "topic": "intervals",
+      "difficulty": 2,
+      "question": "Minimum intervals to remove so the rest don't overlap — greedy?",
+      "options": [
+        "Sort by END time; greedily keep intervals whose start ≥ last kept end; answer = total − kept",
+        "Sort by length, remove longest",
+        "DP on positions",
+        "Sort by start time"
+      ],
+      "correct": 0,
+      "explanation": "Equivalent to maximum activity selection. Sorting by end leaves the most room for future intervals. Sort-by-start can fail."
+    },
+    {
+      "id": "min_arrows_balloons",
+      "topic": "intervals",
+      "difficulty": 2,
+      "question": "Minimum arrows to burst all balloons (intervals) — approach?",
+      "options": [
+        "Sort by end; shoot at the end of the first; skip every balloon containing that point; repeat",
+        "DP",
+        "Aim at the center of each",
+        "Sort by start"
+      ],
+      "correct": 0,
+      "explanation": "Same family as activity selection. Sorting by end maximizes how many balloons each arrow can pierce. Greedy pick whenever the next start passes the current arrow."
+    },
+    {
+      "id": "employee_free_time",
+      "topic": "intervals",
+      "difficulty": 3,
+      "question": "Common free time across all employees' schedules?",
+      "options": [
+        "Flatten everyone's intervals, merge overlaps, output gaps between consecutive merged intervals",
+        "Difference array on time",
+        "Intersect intervals pairwise",
+        "DP"
+      ],
+      "correct": 0,
+      "explanation": "Sort by start, merge with the standard interval-merge sweep. Free time = (start of next − end of previous) when positive. Heap-based version avoids the full flatten."
+    },
+    {
+      "id": "interval_intersections",
+      "topic": "intervals",
+      "difficulty": 2,
+      "question": "Intersection of two lists of sorted, non-overlapping intervals?",
+      "options": [
+        "Two pointers: candidate = (max(start1, start2), min(end1, end2)) if start ≤ end; advance whichever ends first",
+        "Hash all ranges",
+        "Sort merged list",
+        "Brute force every pair"
+      ],
+      "correct": 0,
+      "explanation": "Each pointer moves monotonically. O(n + m). Care: a single interval can intersect multiple from the other list."
+    },
+    {
+      "id": "car_pooling",
+      "topic": "intervals",
+      "difficulty": 2,
+      "question": "Car Pooling (capacity, list of (passengers, from, to) trips) — efficient check?",
+      "options": [
+        "Min-heap of dropoffs only",
+        "DP on time slots",
+        "Difference array on time: +passengers at start, −passengers at end; verify max prefix sum ≤ capacity",
+        "Sort and simulate every minute"
+      ],
+      "correct": 2,
+      "explanation": "O(n + max_time) with difference array. Heap-based 'next dropoff' simulation also works in O(n log n)."
+    },
+    {
+      "id": "single_number_ii",
+      "topic": "bit_manipulation",
+      "difficulty": 3,
+      "question": "Find the unique element when every other element appears exactly 3 times — O(1) space?",
+      "options": [
+        "Sort and look for the loner",
+        "Sum bits at each position mod 3 — leaves the unique number's bit at each position",
+        "Hash map of counts",
+        "XOR everything (only works for pairs)"
+      ],
+      "correct": 1,
+      "explanation": "Sum of bits at position p mod 3 = bit p of the unique value. Or use the two-int automaton (`ones`, `twos`) — O(1) extra ints, no fixed bit count."
+    },
+    {
+      "id": "single_number_iii",
+      "topic": "bit_manipulation",
+      "difficulty": 3,
+      "question": "Two unique elements (rest appear twice) — O(1) space?",
+      "options": [
+        "Hash set",
+        "XOR all to get a^b; pick any set bit; partition the array by that bit and XOR each half separately",
+        "Two passes of XOR alone",
+        "Sort and walk"
+      ],
+      "correct": 1,
+      "explanation": "Any set bit in a^b must differ between a and b. Partitioning by that bit isolates a from b; matched pairs cancel within each partition."
+    },
+    {
+      "id": "reverse_bits",
+      "topic": "bit_manipulation",
+      "difficulty": 2,
+      "question": "Reverse bits of a 32-bit integer in O(log n) operations?",
+      "options": [
+        "Divide-and-conquer swap: halves, then quarters, then nibbles, then bytes — 5 passes total",
+        "Repeated multiplication",
+        "Convert to a string and reverse",
+        "Loop 32 times shifting one bit at a time"
+      ],
+      "correct": 0,
+      "explanation": "Each pass swaps strides of size 16, 8, 4, 2, 1 using bit masks. 5 mask-and-shift operations beats the 32-iteration loop."
+    },
+    {
+      "id": "subsets_bitmask",
+      "topic": "bit_manipulation",
+      "difficulty": 2,
+      "question": "Generate all 2ⁿ subsets of an array via bitmask?",
+      "options": [
+        "Hash all combinations",
+        "For mask in 0..2ⁿ−1: subset = { nums[i] : bit i of mask is set }",
+        "Sort and pick prefixes",
+        "Recursion is the only way"
+      ],
+      "correct": 1,
+      "explanation": "Each integer 0..2ⁿ−1 represents one subset. Often cleaner than backtracking for small n. Doesn't generate in order of size — sort by popcount if you need that."
+    },
+    {
+      "id": "add_without_plus",
+      "topic": "bit_manipulation",
+      "difficulty": 3,
+      "question": "Add two integers without using + or − operators?",
+      "options": [
+        "Loop: sum = a XOR b (no carry); carry = (a AND b) << 1; until carry == 0",
+        "Use multiplication",
+        "Bitwise OR alone",
+        "String conversion"
+      ],
+      "correct": 0,
+      "explanation": "XOR is column-wise add ignoring carry. AND finds the carry positions; shifted left, that's the carry to the next column. Repeat until no carry."
+    },
+    {
+      "id": "counting_bits_dp",
+      "topic": "bit_manipulation",
+      "difficulty": 2,
+      "question": "Count set bits for every i in [0, n] in O(n) total?",
+      "options": [
+        "Recursion with memo",
+        "popcount(i) for each separately",
+        "Lookup table only",
+        "dp[i] = dp[i >> 1] + (i & 1)"
+      ],
+      "correct": 3,
+      "explanation": "i has all of (i >> 1)'s bits plus its own lowest bit. O(n) work total. Per-element built-in popcount gives O(n) too but with bigger constants."
+    },
+    {
+      "id": "hamming_distance",
+      "topic": "bit_manipulation",
+      "difficulty": 1,
+      "question": "Hamming distance between two integers (number of differing bits)?",
+      "options": [
+        "Sum of digits of (a XOR b)",
+        "(a OR b) − (a AND b)",
+        "abs(a − b)",
+        "popcount(a XOR b)"
+      ],
+      "correct": 3,
+      "explanation": "XOR sets exactly the differing bits; counting them gives the Hamming distance. Use Kernighan's trick or built-in popcount."
+    },
+    {
+      "id": "max_xor_pair",
+      "topic": "bit_manipulation",
+      "difficulty": 3,
+      "question": "Maximum XOR of any two numbers in an array — efficient approach?",
+      "options": [
+        "Sort and try adjacent pairs",
+        "Brute force pairs O(n²)",
+        "Hash map of running XORs",
+        "Trie of bit prefixes (32 levels); for each number, greedily traverse to the OPPOSITE bit at each level"
+      ],
+      "correct": 3,
+      "explanation": "At each bit, you want a partner that differs there. Trie greedy: O(n · 32). Brute force: O(n²). Adjacent pairs after sort doesn't maximize XOR."
+    },
+    {
+      "id": "race_condition_def",
+      "topic": "concurrency",
+      "difficulty": 2,
+      "question": "What is a race condition?",
+      "options": [
+        "A deadlock that recovers",
+        "A program that exits too quickly",
+        "Outcome depends on the relative timing of concurrent operations on shared state",
+        "Two threads on different CPUs"
+      ],
+      "correct": 2,
+      "explanation": "Classic example: two threads both read counter, both increment, both write — counter advances by 1 instead of 2. Fixed with mutexes, atomics, or message passing."
+    },
+    {
+      "id": "mutex_vs_semaphore",
+      "topic": "concurrency",
+      "difficulty": 3,
+      "question": "Difference between a mutex and a semaphore?",
+      "options": [
+        "They're the same",
+        "Mutex blocks, semaphore doesn't",
+        "Mutex is binary with ownership (only the locker unlocks); semaphore is a counter (any thread can release)",
+        "Mutex is faster"
+      ],
+      "correct": 2,
+      "explanation": "Mutex: protect a shared resource with a single owner. Counting semaphore: control access to N resources, or signal events between threads."
+    },
+    {
+      "id": "deadlock_conditions",
+      "topic": "concurrency",
+      "difficulty": 3,
+      "question": "Coffman's four necessary conditions for deadlock?",
+      "options": [
+        "Mutual exclusion, hold-and-wait, no preemption, circular wait",
+        "Race, livelock, starvation, priority inversion",
+        "OOM, infinite loop, IO block, scheduler delay",
+        "Two threads + two locks + contention + hang"
+      ],
+      "correct": 0,
+      "explanation": "Break any one to prevent deadlock. Common prevention: enforce total ordering on locks (kills circular wait). Detection: cycle in the resource-allocation graph."
+    },
+    {
+      "id": "producer_consumer",
+      "topic": "concurrency",
+      "difficulty": 3,
+      "question": "Producer-Consumer with a bounded buffer — typical primitives?",
+      "options": [
+        "A single mutex",
+        "Compare-and-swap on the buffer pointer",
+        "Two semaphores (empty slots, full slots) plus a mutex protecting the buffer",
+        "Spin lock"
+      ],
+      "correct": 2,
+      "explanation": "empty starts at N, full at 0. Producer waits on empty, signals full. Consumer waits on full, signals empty. Mutex protects the buffer's internal pointers."
+    },
+    {
+      "id": "dining_philosophers",
+      "topic": "concurrency",
+      "difficulty": 3,
+      "question": "Dining Philosophers — clean way to avoid deadlock?",
+      "options": [
+        "Add more forks",
+        "One global lock for all forks",
+        "Increase timeout",
+        "Impose a global order on forks (always pick lower-numbered first)"
+      ],
+      "correct": 3,
+      "explanation": "Breaks circular wait. Other solutions: arbitrator (one philosopher at a time picks up), or asymmetric (odd/even philosophers grab in different order). One global lock works but kills concurrency."
+    },
+    {
+      "id": "process_vs_thread",
+      "topic": "concurrency",
+      "difficulty": 2,
+      "question": "Key difference between processes and threads?",
+      "options": [
+        "Threads are faster only",
+        "No real difference",
+        "Threads share an address space within a process; processes have separate address spaces",
+        "Processes can use more CPU cores"
+      ],
+      "correct": 2,
+      "explanation": "Shared address space → threads communicate via shared memory (fast, but needs synchronization). Processes use IPC (pipes, sockets, shared mem segments). Process context switches are heavier."
+    },
+    {
+      "id": "atomic_cas",
+      "topic": "concurrency",
+      "difficulty": 3,
+      "question": "Compare-And-Swap (CAS) — what does it do atomically?",
+      "options": [
+        "If memory[addr] == expected, set it to new; return whether the swap happened",
+        "Increment a counter",
+        "Lock the entire memory bus for any write",
+        "Swap two registers"
+      ],
+      "correct": 0,
+      "explanation": "Foundation of lock-free data structures. Loop: read value, compute new, CAS; retry on failure. Beware the ABA problem (value goes A→B→A while you weren't looking)."
+    },
+    {
+      "id": "context_switch_cost",
+      "topic": "concurrency",
+      "difficulty": 2,
+      "question": "Why does a context switch hurt performance beyond the direct save/restore cost?",
+      "options": [
+        "Network round trips",
+        "Memory allocation",
+        "Disk IO",
+        "Caches and TLBs get invalidated; the new thread starts with cold caches"
+      ],
+      "correct": 3,
+      "explanation": "Direct: save registers, swap stack/page table. Indirect: L1/L2 cache misses, TLB misses, branch predictor reset. The indirect cost often dominates on modern hardware."
+    },
+    {
+      "id": "cap_theorem",
+      "topic": "design",
+      "difficulty": 3,
+      "question": "CAP theorem — when a network partition occurs, you must give up:",
+      "options": [
+        "Either consistency or availability — you cannot have both during a partition",
+        "Partition tolerance itself",
+        "Performance",
+        "Durability"
+      ],
+      "correct": 0,
+      "explanation": "C: all nodes see the same data. A: every request gets a non-error response. P: works despite network splits. Real systems must tolerate partitions, so the design choice is C-vs-A during one."
+    },
+    {
+      "id": "acid_properties",
+      "topic": "design",
+      "difficulty": 2,
+      "question": "ACID stands for:",
+      "options": [
+        "Availability, Consistency, Integrity, Durability",
+        "Atomicity, Consistency, Isolation, Durability",
+        "Async, Concurrent, Idempotent, Deterministic",
+        "Atomicity, Concurrency, Isolation, Distribution"
+      ],
+      "correct": 1,
+      "explanation": "Atomicity: all-or-nothing. Consistency: invariants preserved. Isolation: concurrent transactions don't interfere. Durability: committed data survives crashes. NoSQL counterpart is BASE (Basically Available, Soft state, Eventually consistent)."
+    },
+    {
+      "id": "sharding_purpose",
+      "topic": "design",
+      "difficulty": 2,
+      "question": "Why shard (horizontally partition) a database?",
+      "options": [
+        "Save disk space",
+        "Reduce latency for single queries",
+        "Improve consistency",
+        "Distribute data across machines so each holds a manageable subset; scales writes and dataset size"
+      ],
+      "correct": 3,
+      "explanation": "Replication scales reads but not writes; sharding scales writes by routing them to one shard. Trade-off: cross-shard joins and transactions become hard."
+    },
+    {
+      "id": "replication_purpose",
+      "topic": "design",
+      "difficulty": 2,
+      "question": "Primary purpose of database replication?",
+      "options": [
+        "Encryption",
+        "Reducing storage cost",
+        "Read scaling and fault tolerance — multiple copies serve reads, surviving copies handle node failures",
+        "Write scaling"
+      ],
+      "correct": 2,
+      "explanation": "Reads scale roughly linearly with replicas. Writes go to the primary (or coordinated across replicas in multi-master). Replication lag is the main consistency challenge."
+    },
+    {
+      "id": "b_tree_vs_lsm",
+      "topic": "design",
+      "difficulty": 3,
+      "question": "B-tree vs LSM-tree — when does each shine?",
+      "options": [
+        "LSM always wins",
+        "B-tree always wins",
+        "B-tree: read-heavy, random access. LSM: write-heavy (sequential writes, batched merges)",
+        "They're the same"
+      ],
+      "correct": 2,
+      "explanation": "Most relational DBs use B-trees (in-place updates, fast point reads). RocksDB / Cassandra / LevelDB use LSM (high write throughput, periodic compaction trades read amplification for write amplification on disk)."
+    },
+    {
+      "id": "database_index_tradeoff",
+      "topic": "design",
+      "difficulty": 2,
+      "question": "Adding a database index — what's the trade-off?",
+      "options": [
+        "Faster reads on indexed columns; slower writes (every insert/update/delete maintains the index)",
+        "Improves consistency",
+        "Reduces storage",
+        "Faster everything"
+      ],
+      "correct": 0,
+      "explanation": "Indexes are usually B-trees or hash structures. Each write keeps them sorted/balanced. Composite indexes help only on left-prefix queries — '(a, b) index' helps WHERE a=…AND b=…, not WHERE b=…alone."
+    },
+    {
+      "id": "eventual_consistency",
+      "topic": "design",
+      "difficulty": 3,
+      "question": "What does 'eventual consistency' guarantee?",
+      "options": [
+        "Writes are atomic",
+        "Reads always see the latest write",
+        "Strong serialization",
+        "If no new writes occur, all replicas eventually converge to the same value"
+      ],
+      "correct": 3,
+      "explanation": "Default in DynamoDB, Cassandra, S3. Conflict resolution via vector clocks, last-write-wins, or CRDTs. Strong consistency costs latency and partition-tolerance."
+    },
+    {
+      "id": "load_balancer_strategies",
+      "topic": "design",
+      "difficulty": 2,
+      "question": "Common load balancing strategies?",
+      "options": [
+        "FIFO queue of requests",
+        "Sort servers alphabetically",
+        "Round-robin, least connections, weighted, IP/session hash",
+        "Random only"
+      ],
+      "correct": 2,
+      "explanation": "Round-robin: simple, ignores load. Least connections: better for long-lived sessions. Hash-based: sticky sessions for stateful backends. L4 vs L7 distinguishes by what info is used (transport vs application layer)."
+    },
+    {
+      "id": "cache_write_strategies",
+      "topic": "design",
+      "difficulty": 3,
+      "question": "Write-through vs write-back caching?",
+      "options": [
+        "Write-through is always faster",
+        "They're the same",
+        "Write-back is always more durable",
+        "Write-through: write to cache AND backing store synchronously. Write-back: cache only; flush dirty entries later"
+      ],
+      "correct": 3,
+      "explanation": "Write-through: simpler, durable, slower writes. Write-back: faster writes, risk of data loss on crash. Write-around: skip cache on write to avoid pollution from rarely-read data."
+    },
+    {
+      "id": "message_queue_purpose",
+      "topic": "design",
+      "difficulty": 2,
+      "question": "Why use a message queue (Kafka, RabbitMQ, SQS)?",
+      "options": [
+        "Sort events alphabetically",
+        "Decouple producers from consumers; absorb traffic spikes; enable async processing and retries",
+        "Reduce CPU usage",
+        "Prevent deadlocks"
+      ],
+      "correct": 1,
+      "explanation": "Producer fires and forgets; consumer processes at its own rate. Adds reliability via durable storage. Kafka adds replay (retain a log); SQS hides ordering complexity behind a managed API."
+    }
+  ]
+}
